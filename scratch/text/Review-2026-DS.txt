@@ -1,0 +1,190 @@
+--- Slide 1 ---
+Review 2026 IFT
+王昊翔：hxwang@scut.edu.cn
+School of Computer Science & Engineering ,SCUT
+
+--- Slide 2 ---
+All puzzles solved!!!
+
+--- Slide 3 ---
+DLL& NL
+
+--- Slide 4 ---
+Chapter 1  Introduction
+What is computer network?
+Network category: LAN/MAN/WAN, Topology
+Reference model
+TCP/IP VS. OSI
+Benefits of layered structure
+PDU names
+Service VS. Protocol
+
+--- Slide 5 ---
+Chapter 2 Physical Layer
+Bandwidth – Fourier Series
+Hz and bps  （why？）
+Cutoff frequency
+Nyquist theorem
+
+Shannon theory
+
+--- Slide 6 ---
+Chapter 2 Physical Layer(cont’d)
+UTP v.s. Coxial cable
+Copper wire v.s. Optical Fiber
+Understand modem
+Amplitude modulation(AM)
+Frequency modulation(FM)
+Phase modulation(PM)
+Quadrature Phrase shift keying (QPSK)
+QAM16/64
+Baud rate / data rate
+
+--- Slide 7 ---
+Chapter 2 Physical Layer(cont’d)
+Master trunk multiplex technology
+Frequency Division Multiplexing
+Time Division Multiplexing
+Master circuit-switching ,message switching and packet switching 
+ Mobile-phone system
+Code division multiple Access (CDMA)
+
+--- Slide 8 ---
+Chapter 3 data link layer
+Master framing 
+Character count(字符计数法)
+Flag bytes with byte stuffing(带字符填充的首尾界符法)
+Starting and ending flags, with bit stuffing(带位填充的首尾标志法)
+Physical layer coding violations(物理层编码违例法)
+
+--- Slide 9 ---
+Chapter 3 data link layer
+Master error detection and correction 
+Haimming distance (definition)
+Error correction: hamming code
+Correct one bit error:
+Error detection:Parity、CRC
+The error-detecting and error-correcting properties of a code depend on its Hamming distance. 
+In order to detect d errors, we need a distance of d+1.
+In order to correct d errors, we need a distance of 2d+1
+
+--- Slide 10 ---
+Chapter 3 data link layer
+Master 6 dll’s basic protocol
+Utopia
+Stop and wait (ackledgement)
+Channel with noise (sequence number & timer)
+
+Line utilization rate
+simplex -> duplex
+piggybacking
+Sliding window
+
+One-bit sliding window
+Go back n
+Selective repeat
+
+--- Slide 11 ---
+Chapter 3 data link layer
+Window size restrictions
+Go back n
+Selective repeat
+
+Sending window
+Recieving window
+
+--- Slide 12 ---
+Chapter 4 MAC sublayer
+Multiple Access Protocols
+ALOHA
+Pure ALOHA                 
+Slotted ALOHA             
+Carrier Sense Multiple Access Protocols
+1-persistent CSMA        
+nonpersistent CSMA     
+p-persistent CSMA        
+CSMA/CD (CSMA with Collision Detection)
+
+--- Slide 13 ---
+Chapter 4 MAC sublayer
+Enthernet and IEEE802.3 
+Manchester Encoding
+Differences in frame format
+MAC address
+Min frame length/max distance
+
+--- Slide 14 ---
+Encoding
+All Ethernet systems use Manchester encoding due to its simplicity (high at 0.85 V and low at -0.85 V).
+
+--- Slide 15 ---
+The MAC address
+MAC address
+Flooding
+Backward learning
+
+--- Slide 16 ---
+Chapter 5 network layer
+Routing Protocol
+IGP
+DV:RIP
+LS:OSPF
+BGP
+Routed Protocol
+IPv4
+IPv6
+
+--- Slide 17 ---
+Routing algorithm
+Routing algorithm
+Static routing algorithm
+Dijkstra
+flooding
+Dynamic routing algorithm
+DV - RIP
+LS - OSPF
+BGP
+
+--- Slide 18 ---
+IPv4
+Main function of router
+Learn IP
+IP packet format
+IP address and it’s classification
+Reserved IPv4 address
+Subneting
+CIDR、NAT
+
+--- Slide 19 ---
+Sup. :IPv6
+IPv6 address
+Advantage of IPv6
+Differences with IPv4
+Migration from v4 to v6
+
+--- Slide 20 ---
+Chapter 6 Trasnport layer
+TCP 
+UDP
+Pseudo-head
+
+--- Slide 21 ---
+Chapter 7 Application layer
+DNS
+
+--- Slide 22 ---
+Lab sessions
+Three-way handshake (t1)
+TCP sequence number (t1)
+ARP/ICMP(t1)
+Router basic conf(t2)
+Routing table conf(t2)
+Dynamic routing conf(t3)
+Socket(t4)
+
+--- Slide 23 ---
+GOOD LUCK 
+&
+THANKS
+!
+

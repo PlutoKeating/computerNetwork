@@ -12,4 +12,5 @@ export const chapters: Chapter[] = [
   { id: 'ch4', num: 4, title: '第4章 MAC子层与局域网', path: '/chapter-4' },
   { id: 'ch5', num: 5, title: '第5章 网络层', path: '/chapter-5' },
   { id: 'ch6', num: 6, title: '第6章 传输层', path: '/chapter-6' },
+  { id: 'ch7', num: 7, title: '第7章 应用层', path: '/chapter-7' },
 ];
