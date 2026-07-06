@@ -1,0 +1,37 @@
+import { StrictMode, Suspense, lazy } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import './index.css'
+import App from './App'
+
+const Chapter1 = lazy(() => import('./pages/Chapter1'))
+const Chapter2 = lazy(() => import('./pages/Chapter2'))
+const Chapter3 = lazy(() => import('./pages/Chapter3'))
+const Chapter4 = lazy(() => import('./pages/Chapter4'))
+const Chapter5 = lazy(() => import('./pages/Chapter5'))
+const Chapter6 = lazy(() => import('./pages/Chapter6'))
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <App />,
+    children: [
+      { path: 'chapter-1', element: <Chapter1 /> },
+      { path: 'chapter-2', element: <Chapter2 /> },
+      { path: 'chapter-3', element: <Chapter3 /> },
+      { path: 'chapter-4', element: <Chapter4 /> },
+      { path: 'chapter-5', element: <Chapter5 /> },
+      { path: 'chapter-6', element: <Chapter6 /> },
+    ],
+  },
+], {
+  basename: '/',
+})
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Suspense fallback={<div className="flex items-center justify-center h-screen text-slate-500">加载中...</div>}>
+      <RouterProvider router={router} />
+    </Suspense>
+  </StrictMode>,
+)

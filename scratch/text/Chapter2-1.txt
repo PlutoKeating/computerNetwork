@@ -1,0 +1,438 @@
+COMPUTER NETWORKS
+ Chapter 2-1
+
+ 王昊翔
+ WANG Haoxiang
+ hxwang@scut.edu.cn
+ 2026 Spring
+ School of Computer Science & Engineering
+
+ *
+Chapter 2. The Physical Layer
+ Part 1
+
+ *
+Contents
+• Theoretical basis for data communication
+ – Fourier analysis
+ – Bandwidth-Limited Signals
+ – The Maximum data rate of a channel
+• Guided transmission media
+ – Magnetic media
+ – Twisted pair
+ – Coaxial cable
+• Wireless Transmission
+ – Electromagnetic spectrum
+ – Radio transmission
+ – Microwave transmission
+ – Infrared and millimeter waves
+ – Light wave transmission
+
+ *
+The physical layer
+• defines the mechanical, electrical, and ti
+ ming interfaces to the network, provides
+ the means to transmit bits from sender t
+ o receiver, that is, involves a lot on how
+ to use (analog) signals for digital inform
+ ation.
+
+ *
+Theoretical Basis
+• Information can be transmitted on wire
+ s by varying some physical property suc
+ h as voltage or current. By representing
+ the value of this voltage or current as a s
+ ingle-valued function of time, f(t), we ca
+ n model the behavior of the signal and a
+ nalyze it mathematically. This analysis i
+ s the subject of the following sections.
+
+ *
+Fourier Series (Not required, but…)
+• Any reasonably behaved periodic
+ function, g(t), with period T can be
+ constructed by summing a (possibly
+ infinite) number of sines and cosines:
+
+ 1  
+ g (t )  c   an sin( 2nft )  bn cos( 2nft )
+ 2 n1 n1
+
+ where f=1/T is the fundamental frequency and an and bn are
+ the sine and cosine amplitudes of the nth harmonics (terms).
+
+ *
+Fourier Series(Not required, but…)
+
+ *
+An example(Not required)
+• Consider 01100010, 8 bit for ASCII character 'b':
+
+ an =1/πn[cos(πn/4) -cos(3πn/4) +
+ cos(6πn/4) -cos(7πn/4)]
+
+ bn = 1/πn[sin(3πn/4) -sin(πn/4) +
+ sin(7πn/4) -sin(6πn/4)]
+
+ cn = ¾
+ 2 2
+ a n  bn
+ The root mean square amplitudes is
+ *
+Note: root
+mean squares
+(on the right)
+reflect the
+dispersed
+energy at the
+given frequency.
+Bandwidth
+• Digital signal transmission is subject to att
+ enuation, distortion, etc. This is partly cau
+ sed by disallowing high-frequency compo
+ nents to pass through.
+• The range of frequency or the number of b
+ its of a transmission medium is called ba
+ ndwidth.
+
+ *
+Bandwidth-Limited Signals
+• The larger n is, the higher the frequency nf of
+ the nth harmonic.
+• All transmission facilities diminish different
+ Fourier components by different amounts,
+ thus introducing distortion.
+• Usually, the amplitudes are transmitted
+ undiminished from 0 up to some frequency fc
+ (in Hertz, Hz) with all frequencies above this
+ cutoff frequency 截止频率 strongly
+ attenuated.
+
+ *
+Signal-to-Noise Ratio
+• S/N
+ – S: signal power
+ – N: noise power
+• dB
+ – 10 log10 S/N
+ – an S/N ratio of 1000 is 30 dB
+
+ *
+Max. Data Rate of a Channel
+• Nyquist’s Theorem (noiseless channel)
+ – H: bandwidth
+ – V: discrete levels
+ – Maximum data rate: 2H log2 V bits/sec
+• Shannon’s Theorem (noise channel)
+ – H: bandwidth
+ – S/N: signal to noise ratio
+ – Maximum number of bits/sec: H log2 (1 + S/N)
+
+ *
+Exercise
+• Suppose that the bandwidth of a
+ channel is between 3MHz and 4MHz
+ and SN = 24dB.
+ – (1) what is the capacity of this channel?
+ – (2) Being able to achieve capacity, how
+ many signaling levels are required?
+
+ *
+Exercise solution
+• Suppose that the bandwidth of a
+ channel is between 3MHz and 4MHz
+ and SN = 24dB.
+ – (1) what is the maximum data rate?
+ • H = 1MHz
+ • S/N = 251
+ • C = 106xlog2(1+251)=8Mbps
+ – (2) Being able to achieve capacity, how
+ many signaling levels are required?
+ • C=2H log2 V
+ • V=16
+
+ *
+Guided Transmission Media
+ •Magnetic media
+ •Twisted pair
+ •Coaxial cable
+ •Fiber optics
+
+ *
+Various Types of Network Medi
+a
+
+ *
+Magnetic media
+• Never underestimate the bandwidth of a station
+ wagon full of tapes hurtling down the highway
+ – Take a standard videotape that can carry about 200
+ gigabytes of data.
+ – A box of 60 x 60 x 60 cm can hold about 1000 tapes,
+ which corresponds to 200TB, or 1600Tb.
+ – Sending such a box can be done within 24 hours,
+ worldwide, 19Gbps; or 400Gbps within one hour.
+ – Costs: roughly $5000 to ship 200TB, 3 cents for 1GB
+• So, why not just tape?
+
+ *
+Twisted pair
+• UTP (Unshielded Twisted Pair)
+• STP (Shielded Twisted Pair)
+ 10Base-T: 10Mbps, 100 meters
+ 100Base-T: 100Mbps, 100 meters
+ 1000Base-T: 1Gbps, 100 meters
+ Category 3: not to use anymore
+ Category 5/Super Category 5
+ Category 6/7: for Gigabit transmission
+ *
+Twisted pair (cont.)
+
+ 棕
+ 8 Brown 8
+ 白棕
+ 7 White/Brown 7
+ 绿
+ 6 Green
+ 白兰
+ 6
+ 5 White/Blue
+ 兰
+ 5
+ 4 Blue 白绿
+ 4
+ 3 White/Green 3
+ 橙
+ 2 Orange 白橙
+ 2
+ 1 White/Orange 1
+
+ *
+UTP in actions
+• Telephone line serve 3KM-5KM
+ – One pair only
+
+• Data Cable serve 100M, Four pairs
+ – Category 3 : 16MHz
+ – Category 5 : 100MHz
+ – Category 6 : 250MHz
+ – Category 7 : 600MHz
+
+• Data rate: 10Mbps, 100Mbps, 1000Mbps
+
+ *
+ Coaxial cable (50/75ohm:1GHz)
+
+Coaxial cable consists of a hollow outer cylindrical conductor that surrounds a
+single inner wire made of two conducting elements.
+It can be run, without as many boosts from repeaters, for longer distances
+between network nodes than either shielded or unshielded twisted-pair cable
+
+ *
+*
+UTP vs. STP and COAX
+• advantages.
+ •It is easy to install
+ •is less expensive
+ •its real advantage is its size.
+• disadvantages
+ •is more prone to electrical noise and
+ interference
+ •once considered slower at transmitting data
+ than other types of cable.
+ •today, UTP is considered the fastest copper-
+ based media.
+ •The distance between signal boosts is
+ shorter for unshielded twisted-pair than it is
+ for coaxial cable.
+ *
+Fiber optics
+• Based on light refraction:
+ – Three examples of a light ray from inside a
+ silica fiber impinging on the air/silica
+ boundary at different angles.
+ – Light trapped by total internal reflection.
+
+ *
+As it turns out, attenuation is extremely well in optical fib
+ er. This means that they can be used for long distances.
+ In addition, the bandwidth is enormous.
+
+ Item LED Semiconductor Laser
+Data rate Low High
+Mode Multimode Multimode or single mode
+Distance Short Long
+Lifetime Long life Short life
+Temperature sensitivity Minor Substantial
+Cost Low cost Expensive
+ Fiber optics
+
+MM: multi-
+mode
+SM: single-
+mode
+
+LED-Light
+Emitting Diode
+Semiconductor
+Laser
+
+Fiber-optic cable is a networking medium capable of conducting modulated light
+transmissions. It is not susceptible to electromagnetic interference and is capable of higher
+data rates than any of the other types of networking media discussed here. Fiber-optic cable
+does not carry electrical impulses, signals that represent bits, are converted into beams of
+light. light in fibers is not considered wireless because the electromagnetic waves are guided
+in the optical fiber.
+ *
+ Fiber Connections
+• Observation: An interface consists of a r
+ eceiver (photodiode) which transforms ligh
+ t into electrical signals, and/or a transmitt
+ er (LED or laser-diode)
+• Passive interface: A computer is directly
+ connected to the optical fiber
+• Active interface: There’s an ordinary ele
+ ctrical repeater connected to two fiber seg
+ ments and the computer:
+
+ *
+SC ： 568A 标准，方形，插入锁定 ST ：插入锁定
+
+ 光耦合器
+ （ ST ）
+ Optical Fiber vs. Copper Wire (1)
+• Bandwidth: Fiber can support enormous b
+ andwidths, exactly what we need with upco
+ ming image-based applications (video-on-de
+ mand).
+• Attenuation: Because the attenuation in fi
+ ber is less than in copper (can you imagine
+ why?), we don’t need to boost the signal as o
+ ften. In practice, fiber requires an active rep
+ eater every 30 km, copper every 5 km.
+
+ *
+Optical Fiber vs. Copper Wire (2)
+• External influences: That’s right, no
+ more interference from other cables, ra
+ dios, power failures, etc.
+• Weight: Fiber simply doesn’t weigh as
+ much. Good for backbones, and the use
+ of heavy maintenance equipment.
+
+ *
+Wireless Transmission
+• The Electromagnetic Spectrum
+• Radio Transmission
+• Microwave Transmission
+• Infrared and Millimeter Waves
+• Lightwave Transmission
+
+ *
+ The Electromagnetic
+ Spectrum
+ f (Hz) 100 102 104 106 108 1010 1012 1014 1016 1018 1020 1022 1024
+ Radio Microwave Infrared UV X-ray Gamma Ray
+
+ Visible
+ Light
+
+ f (Hz) 104 105 106 107 108 109 1010 1011 1012 1013 1014 1015 1016
+ Twisted Pair Satellite V: very Fiber
+L: low Coax U: ultra Optics
+ Terrestrial
+ AM FM S: super
+M: medium Microwave
+ Radio Radio E: extremely
+H: high
+ Maritine TV T: tremendously
+
+ Band LF MF HF VHF UHF SHF EHF THF
+
+ *
+Wave Properties
+• Radio, Microwaves, Infrared, and Visible
+ Light
+ – can all be used for transmitting information
+ – AM, FM, or PM
+• UV, X-rays, and Gamma Rays
+ – would be even better due to their higher
+ frequencies
+ – hard to produce and modulate
+ – do not propagate well through buildings
+ – dangerous to living things
+
+ *
+Radio Transmission
+• Radio waves
+ – easy to generate
+ – can travel long distances
+ – penetrate buildings easily
+ – omnidirectional
+ – at low frequencies, the power falls off sharp
+ ly with distance from the source
+ – at high frequencies, radio waves tend to tra
+ vel in straight lines and bounce off obstacle
+ s
+ *
+Propagation of Radio Waves
+
+ VLF, LF, and MF bands HF and VHF bands
+
+ Earth Earth
+
+ Radio waves follow
+ the ground
+
+ Ionosphere
+ *
+Microwave Transmission
+
+• Microwaves
+ – travel in straight lines
+ • can be narrowly focused (by a dish)
+ • the transmitting and receiving antennas must be
+ accurately aligned with each other.
+ – do not pass through buildings well.
+ – can be absorbed by water/rain
+ – widely used for long-distance telephone
+ communication, cellular telephones, TV
+ distribution
+
+ *
+Infrared and Millimeter
+Waves
+• widely used for short-range
+ communication.
+ – TV remote controller
+• do not pass through solid objects.
+ – Bad: limited distance
+ – Good: security
+• candidate for indoor wireless LAN
+• cannot be used outdoors (due to sun
+ shines)
+ *
+Lightwave Transmission
+• Each side needs its own laser and its ow
+ n photodetector.
+• The laser’s strength, a very narrow
+ beam, is its weakness.
+ – Difficult aiming at far distance
+• offers high bandwidth
+• easy to install
+
+ *
+Summary
+• Data communication and computer net
+ working have solid theorectical backgro
+ und.
+• Three major transmission media are wi
+ dely used today: twisted pair, coaxial ca
+ ble and optical fiber.
+• Wireless transmission becomes more an
+ d more important in today's networking
+ .
+
+ *
+

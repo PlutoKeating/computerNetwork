@@ -1,0 +1,191 @@
+COMPUTER NETWORKS
+
+ 王昊翔
+ WANG Haoxiang
+ hxwang@scut.edu.cn
+
+ School of Computer Science & Engineering
+
+ *
+Contents
+• How to design
+
+• Layered Model
+ – OSI
+ – TCP/IP of Internet
+
+• Standardization
+
+ *
+Design Issues for the
+Networks
+• Addressing
+
+• Error control
+
+• flow control
+
+• routing
+
+• multiplexing and de-multiplexing
+ *
+Network Architecture
+• Layered Network Model
+
+• What is the Protocol
+• What is the Service, Service Primitives
+• Relationship of Services and Protocols
+
+ Software 、 Soften and Programmable
+
+ *
+Layered Network Model (OSI)
+
+ Support varieties
+ *
+OSI Model Application Layer
+
+ *
+OSI Model Presentation Layer
+
+ *
+OSI Model Session Layer
+
+ *
+OSI Model Transport Layer
+
+ *
+OSI Model Network Layer
+
+ *
+OSI Model Data Link Layer
+
+ *
+OSI Model Physical Layer
+
+ *
+Peer-to-Peer Communications
+
+ Protocol is the most important !
+ *
+Service Primitives
+
+ *
+Information Encapsulation
+Exp.
+
+ *
+OSI: XNS, Novell-IPX, MS-NetBEUI
+
+Physical + DataLink Layers :Ethernet
+ *
+Discussion (3)
+
+• OSI v.s. TCP/IP?
+
+ *
+Discussion (4)
+
+• Services v.s. Protocols?
+
+ *
+ Protocol Graph: TCP/IP
+
+ file transport protocol
+ hypertext transfer protocol
+ simple mail transport protocol
+ domain name service
+ trivial file transport protocol
+
+You can add more and more applications
+ *
+ Example: Client/Server
+
+They operate at all 7 layers of the OSI model. They perform the
+entire process of encapsulation and decapsulation to do their
+job of sending e-mails, printing reports, scanning pictures, or
+accessing database.
+ *
+Example: NIC
+
+ .
+
+A network interface card (NIC card or NIC) is a small printed circuit
+board that fits into the expansion slot of a bus on a computer’s
+motherboard or peripheral device network adapter.
+
+ *
+Example: Switch
+
+It switches packets from incoming ports (interfaces) to outgoing
+ports, while providing each port with full bandwidth
+
+ *
+Example: Router
+
+The symbol for a router is suggestive of its two primary purposes
+path selection, and switching of router routes, and packets.
+ *
+TCP/IP protocols’ friend
+
+ *
+The IEEE 802 working groups
+
+ *
+Network Standardization
+• ITU (International Telecommunication Union)
+• ISO (International Standards Organization )
+• ANSI (American National Standards Institute)
+• NIST (National Institute of Standards and
+ Technology)
+• IEEE (Institute of Electrical and Electronics
+ Engineers)
+• RFCs (Request For Comments).
+• IRTF (Internet Research Task Force)
+
+ *
+ Intelligent Home
+
+ I’m going to have
+ a thousand brains
+ …
+
+ Info
+Access
+
+ *
+ Next generation
+ network/society
+ “Everything over IP”
+ ★Always on Internet ★nearly infinite address (identification)
+ ★Security (privacy) ★1 to N, N to M (broadcast application ）
+ Pet Animal Storages
+ Servers PCs Track
+
+PDA
+ Contents distribution Network
+ （ Cinema, Music, etc. ） Computing
+
+ IPv6 Internet
+ Remote operation, monitoring
+ （ Freight management,
+ Facility management, etc. ） Light
+ mobile phone Mobile Home
+ （ IMT-2000 ） Computing Computing
+ Information
+ Appliance Home Network
+ （ BlueTooth, Echonet ） Air conditioner
+
+ Car
+ （ ITS ）
+
+ *
+Many thanks:
+
+ Cisco Academy.
+
+Your task:
+Layered Structure ？
+
+ *
+

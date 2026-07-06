@@ -1,0 +1,211 @@
+COMPUTER NETWORKS
+
+ 王昊翔
+ WANG Haoxiang
+ hxwang@scut.edu.cn
+
+ School of Computer Science & Engineering
+
+ 1
+About me
+• Haoxiang WANG 王昊翔
+ – Computing person. (from computing school)
+ – PhD., Associate Professor.
+• Research
+ – Deep learning - Affective Computing: Facial emotion -
+ Speech emotion - EEG - etc.
+ – Neonatal Pain Recognition
+ – AI + Traffic video process
+• Teaching
+ – Computer networks
+ – Intro 2 CS
+ – etc.
+
+ 2
+About the module
+•What do you expect from this
+module?
+
+ 3
+About the module
+• As Univ. students, we are more
+ interesting in science and(or) theory
+• Philosophy
+Therefore:
+• Focus on Computer Networks
+• Focus on working principles
+• Focus on how and why
+
+•Example ： WeChat msg
+
+ 4
+About the module
+• Based on the module: computer
+ networks (CS)
+But
+• Less mathematics
+• Less programming
+• Easier to be understood
+
+ 5
+Syllabus 课程大纲
+
+ Course Title Computer Network
+
+ Course Category Disciplinary Basic Course
+
+ Course Nature Compulsory Course
+ Class Hours 64 (16 labs)
+ Credits 3.5
+ Semester The second semester
+ Institute School of Computer Science and Engineering/ School of Future Technology
+
+ Program Oriented Computer Science related
+
+ Teaching
+ English
+ Language
+
+ Prerequisites Almost none
+
+ 6
+Roadmap-Intro
+INTRO.
+ • Defs: networks, Computer networks
+ • History
+ • Classification
+ • Layered Struction: TCP/IP and OSI
+ • Protocol v.s. Service App L
+ Transport L
+ Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 7
+Roadmap-Physical Layer
+
+ • Theorical basis: 3 theorems
+ • Tramsmission medium: wire and wireless
+ • Tel systems: 3 main components
+ • Mobile tel: from 1G to 5G App L
+ • CDMA: working principle Transport L
+ • etc. satellite comm. Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 8
+Roadmap- DLL
+
+ • Error process: Detection & Correction
+ • 6 elementary DLL protocols
+ • Piggybacking, sliding windows
+ • Example protocols
+ App L
+ Transport L
+ Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 9
+Roadmap-MAC Sub-layer
+
+ • Multiple access protocols: static & dynamic
+ • CSMA family
+ • Ethernet & IEEE802.3
+ • Devices
+ App L
+ Transport L
+ Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 10
+Roadmap-Network Layer
+
+ Network Layer
+ • Routing: algorithms - static, dynamic-DV, LS
+ • Routed: IP protocols - v4, v6
+ • IP, Subnet, CIDR, NAT, etc.
+ App L
+ Transport L
+ Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 11
+Roadmap-Trans & App Layers
+
+ Transport Layer:
+ • TCP, UDP
+ Application Layer
+ • DNS
+ App L
+ Transport L
+ Network L
+ MAC subL
+ DLL
+ Physical L
+
+ 12
+Very IMPORTANT!!!
+Marking scheme （评分标准）
+
+•SPOC (videos and quiz)(30%)
+
+•Participation & Attendance(20%)
+
+•Exam(50%)
+
+ 13
+SPOC & QQ Group
+
+https://scut.yuketang.cn
+
+ 14
+ CN and CN （课程思政）
+
+• 1986/08/25 11:11am first email
+• 1994 CERNET national-wide TCP/IP network
+• 1998 CERNET IPv6 testbed
+• 2003 CNGI project
+• 2008 world first Live on IPv6 network
+• Tsinghua, IPv6 research, on the cutting edge
+• SAVI 、 SAVA
+• IPv4OverIPv6
+• Address translation
+• SCUT
+• IPv9?
+
+ 15
+ Reference
+• Andrew S. Tanenbaum , 《 Computer
+ Networks 》
+• 谢希仁等著 , 《计算机网络》
+• Vito Amato （美） , 《思科网络技术学院教程》
+• James F. Kurose, Keith W. Ross, 《 Computer
+ Networking: A Top-Down Approach Featuring
+ the Internet 》
+• Larry L. Peterson, Bruce S. Davie, 《 Computer
+ Networks: A Systems Approach 》
+
+• Just for recommendation… :-P
+ 16
+ Treasure
+
+• Collaboration of Profs across the nation.
+• Might be the best CN self-learning slides in
+ China or even on the Earth.
+
+• https://cloud.tsinghua.edu.cn/d/
+ 4b12b05d30dc435688c3/
+
+ 17
+• Many thanks!
+
+ 18
+

@@ -1,0 +1,178 @@
+COMPUTER NETWORKS
+
+ 王昊翔
+ WANG Haoxiang
+ hxwang@scut.edu.cn
+
+ School of Computer Science & Engineering
+
+ 1
+Chapter 1 Intro 2 CN
+Part one:
+
+• What is the Networks
+
+• Classify Computer Networks
+
+ 2
+What is the networks in
+general ?
+
+ 3
+What is “Computer Networks”
+• Computer: CPU + MEM + Peripherals.
+• Basic Concept of Computer Networks:
+ – A collection of autonomous computers
+ interconnected.
+ • Interconnected: Be able to exchange information
+ • Autonomous: Be able to handle independently
+
+• Host/Computer toward Distributed System:
+ – Multi － Tasks ， Multi-Users, Multi-Cores…
+• In modern and broad sense of CN:
+ – Network is the Computer (Complicated & Ind.)
+
+ 4
+Network History-
+Communications
+
+ 5
+Network History-Computers
+
+ 6
+Network History-Internet
+
+ 7
+Communication networks ?
+
+ Digital/Data Communication
+
+ Computer Networks
+
+Data Networks Internet: NGI,NGN Sensor Networks
+
+ 8
+Computer networks:
+
+A stream of packets from sender to receiver
+
+ 9
+So many different:
+1. Variety of Size
+2. Variety of Topology
+3. Variety of Speed/Bandwidth
+4. Variety of Transmission Medium
+5. Variety of Communication Tech.
+6. Variety of Communication mode/BD
+7. Variety of Services
+8. Variety of Applicants/Usage
+
+ 研究方法： Think about Library ?
+ 10
+Networks Classify in Size
+
+ 11
+ Local Area Networks
+
+Widely used to connect pc and workstations in company offices
+and factories to share resources (e.g., printers) and exchange
+information
+ 12
+Local/Metropolitan Area
+Networks
+
+ 13
+ Wide Area Networks
+
+Some common WAN technologies are:
+•Frame-Relay/ATM (Asynchronous Transfer Mode) : 64Kbps – 155Mbps
+•E/T-Carrier Series (in U.S.:T1, T3, etc.) : 1.5Mbps/2Mbps – 155Mbps
+•SONET/SONET (Synchronous Optical Network) : 155Mbps- 10G+
+
+ 14
+Discussion(1)
+Networks on this island (High Edu Mega City)
+
+ LAN or MAN
+
+ 15
+Network Topology:
+Layout of inter-connections ( 信道的分布方式 )
+
+ 16
+Discussion(2)
+
+LAN in a house
+
+ 17
+Network Bandwidth-I:
+
+ 18
+Highway Analogy for
+Bandwidth:
+
+ 19
+Measurement-I:
+
+ 20
+Measurement-II:
+
+The fundamental unit of bandwidth:
+ •A unit of information (lets say the bit) per unit
+ of time (lets say a second) is the bit per second,
+
+ 21
+Throughput:
+Usually refers to actually measured bandwidth, at a specific
+time of day.
+
+ 22
+The Importance of Bandwidth:
+
+ 23
+ Transmission medium:
+
+No matter how you send your messages, no matter which physical
+medium you use, bandwidth is limited. This is due both to the laws
+of physics and to current technological advances.
+
+ 24
+Communication Technology:
+• For twisted-pair cable:
+ – Modem:
+ • 300bps,1200bps,9600bps,28kbps,33kbps,56
+ kbps
+ – XDSL:
+ • 128Kbps, 1Mbps,4Mbps,6Mbps
+ – Ethernet:
+ • 10Mbps, 100Mbps, 1000Mbps…
+• For Fiber:
+ – Ethernet: 10/100Mbps, 1/10Gbps +
+ – SDH: 155Mbps, 2.5Gbps, 1.6Tbps +
+
+ 25
+Communication Mode:
+• Point-to-Point
+• Multicast
+• Broadcast
+
+ 26
+Type of Services
+
+ 27
+So many different:
+1. Variety of Size (Location)
+2. Variety of Topology
+3. Variety of Speed/Bandwidth
+4. Variety of Transmission Medium
+5. Variety of Communication Tech.
+6. Variety of Communication mode/BD
+7. Variety of Services
+8. Variety of Applicants/Usage
+
+ Think about telephone network ?
+ 28
+Many thanks: Cisco Academy
+
+ 29
+

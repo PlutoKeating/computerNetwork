@@ -1,0 +1,463 @@
+Chapter4 Medium Access
+Control Sublayer(3)
+
+王昊翔 hxwang@scut.edu.cn
+2026 Spring
+
+School of Computer Science & Engineering,SCUT
+Communication & Computer Network key-Lab of GD
+Contents of this lecture
+ Learn basic idea of frame switch (L2 switching)
+ Master basic principle of L2 switch
+ Learn bridge
+ Learn switch
+
+ *
+Why are there multiple LANs ？
+ Goal of each department may be different
+ May be geographically spread over several building
+ May be necessary to split into separate LANs to
+ accommodate the load
+ Physical distance between the most distant machines
+ may be too great
+ In order to improve performance
+ Bridges can contribute to organization’s security
+
+ *
+Provide a higher load
+
+ *
+Bridge-operation from 802.11 to 802.3
+
+ *
+Bridge from 802.X to 802.Y
+ Problem ：
+  Different frame format – re-encapsulation
+  Different transmission speed - Buffering.
+  Different the most frame length （如， 802.3
+ 1526 字节 , 802.11 2346 字节）
+  Different security policy
+  Different QoS policy
+
+ *
+Local internetworking
+ Multiple LANs connected by transparent bridges
+ do not need any change on their hardware and
+ software.
+ Transparent bridges operate in promiscuous mode
+ ( 混杂模式 ), accepting every frame transmitted on
+ all the LANs to which it is attached.
+ When a frame arrives, a bridge must decide
+ whether to discard or forward it, and if the latter,
+ on which LAN to put the frame.
+ The decision is made by looking up the destination
+ address in a big (hash) table inside the bridge.
+
+ *
+Local internetworking(cont’d)
+ A bridge maintains a table of destination addresses and the
+ corresponding output line as follows:
+ Initially all the hash tables are empty.
+ flooding algorithm:( 泛洪 )
+  Every incoming frame for an unknown destination is output on all the
+ LANs to which the bridge is connected except the one it arrived on.
+ backward learning （逆向学习）
+  By looking at the incoming frame's source address, a bridge is able to
+ know which machine is accessible on which LAN, so it make an entry in its
+ hash table linking the source machine with the incoming LAN.
+ How to handle dynamic topologies?
+  Whenever a hash table entry is made, the arrival time of the frame is
+ noted in the entry.
+  The entry time is updated whenever a frame from the address in that entry
+ arrives.
+  Periodically, a process in the bridge scans the hash table and purges( 清
+ 除 ) all entries more than a few minutes old.
+
+ *
+Principle of bridge
+ Routing procedure for an incoming frame:
+  If destination and source LANs are the same, discard the
+ frame.
+  If the destination and source LANs are different, forward
+ the frame.
+  If the destination LAN is unknown, use flooding.
+ As each frame arrives, the above algorithm must be
+ applied.
+ Special purpose VLSI chips exist to do the lookup
+ and update the table entry, all in a few
+ microsecond.
+ *
+Bridge can segment collision-
+domain
+
+ LAN2
+ Workstation
+
+ Server
+ Workstation
+
+ SD
+
+ I nt el E xpres s
+ 1 0/1 00 Stac k able Hub intel 
+
+ Change hub s peed
+ 10BASE- T Col lis ion Power
+ 100BASE- TX Managed
+ Status
+
+ 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 G re e n (v t )
+ S o l id - L in k
+ B la c k - A ct iv i ty
+
+ A m be r ( M gm t )
+ S o l id - D o w n lo a d
+ B la c k - W i r in g spe ed
+ Clas s I
+
+ Hub
+
+ LAN1 W orkstation Server
+
+ Ethernet Bus
+ Laptop
+
+ Laser printer Workstation
+
+ Laser printer
+
+ Workstation
+
+ Server
+Workstation
+
+ SD
+
+ I nt el E xpres s
+ 1 0/1 00 Stac k able Hub intel 
+
+ Change hub s peed
+ 10BASE- T Col lis ion Power
+ 100BASE- TX Managed
+ Status
+
+ 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+
+ 网桥
+ G re e n (v t )
+ S o l id - L in k
+ B la c k - A ct iv i ty
+
+ A m be r ( M gm t )
+ S o l id - D o w n lo a d
+ B la c k - W i r in g spe ed
+ Clas s I
+
+ Hub
+
+ Laser printer Workstation
+
+ *
+Transparent bridge
+
+ H
+ LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Flooding （扩散、泛洪）
+
+ H
+ LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+ Step 1 ： A send Fa to H
+ 先导 11 H A 类型 数据 校验和
+
+ DA SA
+Frame ： Fa H
+ LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Step 2 ： bridge B1
+ B1 receives Fa from b11 ， flooding Fa to b12
+ （ LAN2 ）
+ B1 learns source addr. of Fa
+ MAC Port # H
+ LAN4
+ A b11
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Step 3 ： Bridge B2
+ B1 B2
+MAC Port # MAC Port #
+ A b11 A b22
+ H
+ LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Step4 ： H send Fh back to A
+
+先导 11 A H 类型 数据 校验和
+
+ DA SA
+Frame: Fh H
+ LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Step 5 ： Bridge B2 (forword
+Fh )
+
+ B1 B2
+ MAC Port # MAC Port #
+ A b11 A b22
+ H
+ H b24 LAN4
+
+ G
+
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Table show
+ MAC Port # MAC Port #
+ A b11 A b22
+ B b11 B b22
+ C b12 C b22
+ D b12 D b23 H
+ LAN4
+ E b12 E b23
+ F b12 F b24 G
+ G b12 G b24
+ H b12 H b24
+ b11 b12 b22 b24 F
+
+ A B B1 B2
+
+ LAN2 b23 E
+
+ LAN1
+ LAN3
+ C D
+
+ *
+Spanning tree bridge
+ To increase reliability, some sites use two or more
+ bridges in parallel between pairs of LANs. This
+ arrangement creates loops in the topology.
+ What happens if a frame with an unknown
+ destination arrives ?
+
+ *
+Spanning Tree Bridges (cont’d)
+ The solution is for the bridges to communicate with each other
+ and overlay the actual topology with a spanning tree that
+ reaches every LAN.
+ In a spanning tree, there is a unique path from each source to
+ each destination, loops are impossible.
+ To build the spanning tree
+  Choose one bridge to be the root of the tree
+  The bridge with the lowest serial number becomes the root.
+  A tree of shortest paths from the root to every bridge and LAN
+ is constructed.
+  If a bridge or LAN fails, a new spanning tree is computed.
+
+ *
+Spanning Tree Bridges (cont’d)
+
+ *
+Remote Bridges
+ Remote bridges can be used to interconnect distant
+ LANs.
+  Putting a bridge on each LAN
+  Connecting the bridges pairwise with point-to-point lines.
+
+ *
+Network Devices
+
+ *
+Network Devices (cont’d)
+ Repeaters
+  Are analog devices to connect two cable segments.
+  A signal appearing on one segment is amplified and put out on the other segment.
+  Can not understand frames, packets, or headers, but understand volts.
+ Hubs
+  Frames arriving on any of the lines are sent out on all the others.
+  The entire hub forms a single collision domain.
+  All the lines coming into a hub must operate at the same speed.
+  Do not amplify the incoming signals and are designed to hold multiple line cards
+ each with multiple inputs (one collision domain).
+  Do not examine the 802 addresses or use them in any way.
+ Bridge.
+  A bridge connects two or more LANs.
+  When a frame arrives, software in the bridge extracts the destination address from
+ the frame header and looks it up in a table to see where to send the frame.
+  A bridge may have line cards (like a hub) for different network types and speeds.
+  Each line forms its own collision domain.
+
+ *
+Network Devices (cont’d)
+ Switches
+  A switch is similar to bridge in its routing on frame addresses.
+  Switches are often used to connect individual computers (no collision).
+  Switches must have space for many more line cards.
+  Each line card provides buffer space for frames arriving on its ports.
+  Each port forms its own collision domain.
+ Routers
+  When a packet comes into a router, the frame header and trailer are stripped off and the packet
+ located in the frame's payload field is passed to the routing software.
+  The routing software uses the packet header to choose an output line.
+  For an IP packet, the packet header will contain a 32-bit (IPv4) or 128-bit (IPv6) address, but not
+ a 48-bit 802 address.
+ Gateways
+  Transport gateway
+  Connect two computers that use different connection-oriented transport protocols
+  Copy the packets from one connection to the other, reformatting them as need be.
+  Application gateway
+  understand the format and contents of the data
+  translate messages from one format to another.
+
+ *
+Network Devices (cont’d)
+
+ *
+L2 (data link layer) devices
+ Network interface card (NIC)
+ Bridge
+ Switch
+
+ *
+Virtual LAN ( 虚拟局域网 )
+ Network administrators like to group users on LANs to reflect the
+ organizational structure rather than the physical layout of the building.
+  Security
+  Load
+  Broadcasting
+ Stage 1
+  All the people in adjacent offices were put on the same LAN whether they
+ belonged together or not.
+  Geography trumped logic.
+ Stage 2
+  By carefully choosing which connectors to plug into which hubs, a LAN can be
+ chosen in a way that makes organizational sense, without too much regard to
+ geography.
+  Organizational changes occur all the time, system administrators spend a lot of time
+ pulling out plugs and pushing them back in somewhere else.
+ Stage 3
+  Looking for a way to rewire buildings entirely in software -- VLAN (Virtual LAN).
+
+ *
+Virtual LANs (cont’d)
+
+ *
+Virtual LANs (cont’d)
+ VLANs are based on specially-designed VLAN-aware
+ switches.
+ To set up a VLAN-based network, the network administrator
+ decides how many VLANs there will be, which computers
+ will be on which VLAN, and what the VLANs will be called.
+ VLAN configuration tables tell which VLANs are accessible
+ via which ports (lines).
+
+ *
+Methods Of Vlans Partition
+ VLAN based on ports
+  All machines on a port belong to the same VLAN.
+ VLAN based on MAC addresses
+  The bridge or switch has a table listing the 48-bit MAC
+ address of each machine along with the VLAN that
+ machine is on.
+ VLAN based on protocol types
+  e.g. classify all IP machines as belonging to one VLAN
+ and all AppleTalk machines as belonging to another.
+  Have to examine the payload field of the frame, which
+ violates the most fundamental rule of networking:
+ independence of the layers.
+
+ *
+Summary
+ Learn basic idea of frame switch (L2 switching)
+ Master basic principle of L2 switch
+ Learn bridge
+ Learn switch
+
+ *
+

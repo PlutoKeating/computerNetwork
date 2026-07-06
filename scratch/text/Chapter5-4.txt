@@ -1,0 +1,545 @@
+Chapter5 Network Layer(4)
+
+2026 Spring
+
+王昊翔 hxwang@scut.edu.cn
+School of Computer Science & Engineering ,SCUT
+Communication & Computer Network key-Lab of GD
+Content of the second part
+ Internet protocol
+  Packet
+  IP address
+ Other protocol
+  Arp
+  Dhcp
+  Rarp
+  ICMP
+  CIDR
+
+ *
+Outline
+ Main function of router
+ Learn IP
+  IP packet format
+  IP address and it’s classification
+
+ Reserved IPv4 address
+ Subnet and subnetting
+
+ *
+Network Layer in the Internet
+ Design Principles for Internet (RFC 1958)
+ 1. Make sure it works.
+ 2. Keep it simple.
+ 3. Make clear choices.
+ 4. Exploit modularity.
+ 5. Expect heterogeneity.
+ 6. Avoid static options and parameters.
+ 7. Look for a good design; it need not be perfect.
+ 8. Be strict when sending and tolerant when
+ receiving.
+ 9. Think about scalability.
+ 10. Consider performance and cost.
+
+ *
+Internet and Its Network Layer
+ The Internet can be viewed as a collection of
+ subnetworks or Autonomous Systems (ASes) that
+ are interconnected.
+ The glue that holds the whole Internet together is
+ the network layer protocol, IP (Internet Protocol).
+ Its job is to provide a best-efforts (i.e., not
+ guaranteed) way to transport datagrams from
+ source to destination.
+
+ *
+Internet - Collection of Subnetworks
+
+ *
+Addressing( 寻址 )
+ 寻址：连网的目的是共享资源、与远端节点通信，
+ 要做到这一点，首先必须找到目的节点，寻找目的
+ 节点（设备）的过程叫做寻址。
+ Two type of addressing
+  MAC addressing ： locate destination according to
+ MAC address
+  IP addressing ： locate destination according to IP
+ address
+
+ *
+IP addressing
+ Step
+  Packet arrive a router
+  The router forward the
+ packet
+  Locate the destination
+ Analogy: mailing
+
+ *
+Main function of router
+ Process of router
+  Open packet （ de-encapsulation ）
+  Decide destination network
+  Look up routing-table , re-encapsulation and
+ forward
+ Main function
+  Routing
+  Forward
+  other
+
+ *
+Data go through routers
+
+ *
+How a packet go from A to
+Z?
+
+ *
+Routing table
+ Including network address, interface, metric
+ (f.g. hop), subnet mask, gateway, and so on 。
+ Besides IP and MAC address of connected-
+ devices, router has IP and MAC address of
+ it’s neighbor router （ arp table ）
+ May be somewhat different, because of
+ different factory
+
+ *
+ARP table and routing table
+
+ *
+ A B
+203.74.205.0/ 203.74.206.0/
+ 24 24
+ 203.74.205.1
+ 203.74.206.2
+ 203.74.206.1
+ R1 R2
+
+ 203.74.207.1 203.74.208.1
+
+ C D
+ 203.74.207.0/ 203.74.208.0/
+ 24 24
+
+ *
+Routing of router R1
+网络 跳数
+ 网络地址 网络掩码 网关 接口
+A 203.74.205.0 255.255.255.0 203.74.205.1 203.74.205.1 0
+B 203.74.206.0 255.255.255.0 203.74.206.1 203.74.206.1 0
+C 203.74.207.0 255.255.255.0 203.74.207.1 203.74.207.1 0
+D 203.74.208.0 255.255.255.0 203.74.206.2 203.74.206.1 1
+ A B
+ 203.74.205.0/ 203.74.206.0/
+ 24 24
+ 203.74.205.1
+ 203.74.206.2
+ 203.74.206.1
+ R1 R2
+
+ 203.74.207.1 203.74.208.1
+
+ C D
+ 203.74.207.0/ 203.74.208.0/
+ 24 24
+
+ *
+Internet protocol
+ IP is to provide a best-efforts (i.e., not
+ guaranteed) way to transport datagrams
+ (packet) from source to destination
+  A routed protocol
+ Internet protocol
+  Packet format
+  Addressing
+
+ *
+IP packet format
+
+ •• 44 bits.
+ bits.
+ •• Indicates
+ Indicates the
+ the version
+ version of
+ of
+ IP
+ IP currently
+ currently used.
+ used.
+ –– IPv4
+ IPv4::0100
+ 0100
+ –– IPv6
+ IPv6::0110
+ 0110 *
+IP packet format
+
+ •• 44bits.
+ bits.
+ •• IP
+ IPHead
+ Headlenght ：32bits
+ lenght： 32bitsaaunit
+ unit
+ *
+IP packet format
+
+ •• 88bits.
+ bits.
+ •• Specifies
+ Specifiesthe
+ thelevel
+ levelof
+ ofimportance
+ importancethat
+ that
+ has
+ hasbeen
+ beenassigned
+ assignedbybyaaparticular
+ particular
+ upper-layer
+ upper-layerprotocol.
+ protocol.
+ •• Precedence.
+ Precedence.
+ •• Reliability.
+ Reliability.
+ •• Speed.
+ Speed.
+ *
+IP packet format
+
+ •• 16
+ 16 bits.
+ bits.
+ •• Including
+ Including head
+ head and
+ and data
+ data，，
+ unit
+ unit byte
+ byte
+
+ *
+IP packet format
+
+ •• 16
+ 16 bits.
+ bits.
+ •• Sequence
+ Sequence number
+ number
+ *
+IP packet format
+
+ •• Don’t
+ Don’t fragment
+ fragment
+ •• More
+ More fragments
+ fragments
+ *
+IP packet format
+
+ •• 88bits.
+ bits.
+ •• Time-to-Live(TTL)
+ Time-to-Live(TTL)
+
+ *
+IP packet format
+
+ •• 88 bits.
+ bits.
+ •• Transport
+ Transport layerProtocol
+ layerProtocol
+ .17(UDP)
+ .17(UDP) or
+ or 6(TCP)
+ 6(TCP)
+ *
+IP packet format
+
+ •• 16
+ 16bits.
+ bits.
+ •• AAchecksum
+ checksumon onthe
+ theheader
+ headeronly,
+ only, helps
+ helps
+ ensure
+ ensureIP IPheader
+ headerintegrity.
+ integrity.
+ *
+IP packet format
+
+ •• 32bit
+ 32bit（（IPv4
+ IPv4）
+ ）
+
+ *
+IP packet format
+
+ •• Allows
+ AllowsIPIPtotosupport
+ supportvarious
+ variousoptions,
+ options,such
+ suchas
+ as
+ security,
+ security, route,
+ route,error
+ errorreport
+ report...
+ ...
+
+ *
+IP packet format
+
+ •• Padding
+ Padding......
+ •• 32bit
+ 32bitxxnn
+
+ *
+IP address
+ IP address ： network number and host
+ number
+ Binary figure of IP address
+
+ Disadvantage: difficult to remember
+
+ *
+Dotted decimal notation of IP address
+ Binary IP is difficult to remember
+
+ Dotted decimal notation ：
+  32 bits is parted into 4 8-bits group
+
+  “.” is used to separate the 8-bits groups
+
+  Each 8-bits group is written in decimal, from 0
+ to 255
+
+ *
+*
+Hierachical property of IP addr.
+ Internet
+
+ 130.1.0.0 网络 1 网络 n 130.n.0.0
+
+ 子网 1 子网 m
+ 主机 主机
+ 130.1.m.0
+ 130.n.*.*
+
+ 主机 主机 主机 主机
+ 130.1.m.11
+ 130.1.1.1
+
+ *
+Classification of IP address
+
+ *
+A class
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+
+ 0 network host
+
+ 0 - 127 0 - 255 0 - 255 0 - 255
+ The first byte is identified to network ， the last three
+ bytes are identified to host
+ Each net can include （ 224 -2 ） host at most
+ The highest bit is “0”
+ The first byte range “0 － 127” , so number of net is 128
+
+ *
+ B class
+ 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+
+ 10 network host
+
+ 128 -191 0 - 255 0 - 255 0 - 255
+ The first two bytes are network bits, the last two bytes
+ are host bits.
+ Each net can include （ 216-2 ） host at most
+ The highest two bits are “10”
+ The first byte range “128 － 191”
+ Number of net is 214
+
+ *
+ C class
+ 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+
+ 110 network host
+ 192 - 223 0 - 255 0 - 255 0 - 255
+ The first three bytes are network bits, the last byte is
+ host bits
+ Each net can include 254 host at most
+ The highest three bits are“110”
+ The first byte range “192 － 223”
+ number of net is 221
+
+ *
+ Special IP address
+ 32 bit all 0 ， 0.0.0.0 Cisco default routing
+ 32 all 1 ， 255.255.255.255 Flood Broadcast
+ Host id all 0 ， network address 172.16.0.0
+ Host id all 1 ， 172.16.255.255 Direct Broadcast
+ 127.0.0.0 Lookback Network
+ 127.0.0.1 Lookback test
+
+ *
+Flood Broadcast = Local Broadcast
+
+ STOP
+ 255.255.255.255
+
+ *
+Direct Broadcast
+
+ 192.168.20.0
+
+ 192.168.20.255
+
+ *
+ Example: analyze 172.16.20.200
+
+ 172.16.20.200 is Class B address
+ Network portion: 172.16
+ Host portion: 20.200
+ Network address: 172.16.0.0
+ Broadcast address: 172.16.255.255
+
+ *
+ Public and private address
+ Global IP
+ IP 地址枯竭
+  CIDR
+  IPv6
+  subnetting
+  private
+  A: 10.0.0.0- 10.0.255.255 （ 1 个 A ）
+  B: 172.16.0.0-172.31.255.255 （ 16 个 B ） ,
+  C: 192.168.0.0- 192.168.255.255 （ 256 个 C ）
+
+ *
+Subnet( 子网 )
+ A LAN may grow to be too large to handle
+ and must be split into subnets.
+ Subsets allow a network to be split into
+ several parts for internal use but still act like
+ a single network (i.e., a single routing table
+ entry) to the outside world.
+ This allows different subnets to be connected
+ within an organization.
+ *
+A Subnet Examples
+
+ *
+What function of main router ？
+ Communication with outside
+ Main router forwards packets from
+ outside, but how to know inside
+ intranet structure ？
+  A table ？
+  A mechanism, subnet mask
+
+ *
+Subnet Masks
+ A mask is used by the router to determine which subnet
+ the packet should travel to.
+ Subnet masks can be specified in dotted decimal notation,
+ with the addition of a slash followed by the number of bits
+ in the network + subnet part.
+  255.255.255.224
+  202.10.23.102/27
+ Routers will AND the destination address with the subnet
+ mask in order to get the address of the router where the
+ packet should go.
+ Using this method reduces the number of individual
+ addresses that each router must store, resulting in smaller
+ router tables.
+ *
+Subnet Masks
+ Default subnet mask
+  A ： 255.0.0.0
+  B ： 255.255.0.0
+  C ： 255.255.255.0
+
+ *
+ Main router
+
+*
+Addr. Of subnet
+
+ *
+Using subnet to show network addr.
+ A network addr. ： 10.0.0.0 10/8
+ broadcast addr. ： 10.255.255.255
+ host addr. ： 10.0.0.1 ～ 10.255.255.254
+ B network addr. ： 166.111.0.0 166.111/16
+ broadcast adr. ： 166.111.255.255
+ host addr. ： 166.111.0.1 ～ 166.111.255.254
+ C network addr. ： 212.111.1.0 212.111.1/24
+ broadcast addr. ： 212.111.1.255
+ host addr. ： 212.111.1.1 ～ 212.111.1.254
+
+ *
+ How to subnet? An example
+Borrowed bits
+
+ 8 7 6 5 4 3 2 1
+ Network
+ reserve addr.
+ 0 0 d 0 0 0 0 0 0
+
+ 0 1 0 0 0 0 0 1
+
+ 1 0 …………
+
+ 1 1 reserve 01 1 1 1 1 Broadcast
+ d addr.
+ 1 1 1 1 1 1
+
+ *
+Subnet address space
+ Subnet is construct via borrowing bits from host
+ part of a IP address
+ Subnetting results in loss of IP address space
+  For example ： C class IP 202.38.197.0 ， 256 Ipaddresses ，
+ 254valid IP.
+  4 subnets ， total IP addresses ， 2*62=124 。
+
+ *
+subnetting
+ subnetting ： divide a big network into
+ small subnet
+
+ Borrowing rule
+
+ *
+summary
+ Router’s main function
+ Internetprotocol
+  Packet fromat
+  IP address
+
+ IPv4 address reserved space
+ Subnetting
+
+ *
+Thank you ！
+
+ *
+

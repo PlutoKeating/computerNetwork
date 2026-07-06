@@ -1,0 +1,705 @@
+COMPUTER NETWORKS 2026 Spring
+- Chapter 3. Data Link Layer
+ pter 3. Data Link Layer 2
+
+王昊翔
+WANG Haoxiang
+hxwang@scut.edu.cn
+
+School of Computer Science & Engineering
+国家双语教学试点项目 广东省精品课
+Contents of this lecture
+ Learn 6 elementary DLL protocol
+ Learn & master sliding-window
+ Learn & master ARQ （自动重复请求） /PAR
+ Learn & master piggybacking( 捎带确认 )
+ Other: pipeline, NAK
+
+ 2
+Elementary DLL protocol
+ Assumptions:
+  The physical layer, data link layer, and network layer are
+ independent processes.
+  Machine A wants to send a long stream of data to
+ machine B, using a reliable, connection-oriented service.
+  A's data link layer asks for data, the network layer is
+ always able to comply immediately.
+  These protocols deal with communication errors, but not
+ the problems caused by computers crashing and
+ rebooting.
+  As far as the data link layer is concerned, the packet
+ passed across the interface to it from the network layer is
+ pure data.
+
+ 3
+Elementary DLL protocol
+（ cont’d ）
+ 3 simplex( 单工 ) protocol ：
+  An unrestricted simplex protocol
+  无限制的单工协议
+
+  A simplex stop-and-wait protocol
+  单工的仃—等协议
+
+  A simplex protocol for a noisy channel
+  有噪声信道的单工协议
+
+ 4
+Frame structure
+ typedef struct{
+ frame_kind kind;
+ seq_nr seq;
+ seq_nr ack;
+ packet info; Frame
+ }frame; header
+
+ 5
+Unrestricted Simplex Protocol (protocol 1)
+ Protocol 1 (utopia, 乌托邦 )
+ Data are transmitted in one direction only
+ Both the transmitting and receiving network layers
+ are always ready （随时待命）
+ Processing time can be ignored （瞬间完成）
+ Infinite buffer space is available （无限空间）
+ The communication channel between the data link
+ layer never damages or loses of frames （完美通
+ 道）
+
+ 6
+Unrestricted Simplex Protocol
+ Both the sender and the receiver are in an
+ infinite while loop( 无限的 while 循环 )
+ The sender:
+
+ The receiver
+
+ 7
+Simplex Stop-and-Wait Protocol
+ Protocol2 ： Drop the unrealistic restriction
+  Process abilities in receiver is limited: the receiver has
+ only a finite buffer capacity and a finite processing speed.
+ How to prevent the sender from flooding the
+ receiver with data?
+  simply insert a delay into protocol 1
+  the receiver provide feedback to the sender a dummy
+ frame
+ Protocols in which the sender sends one frame and
+ then waits for an acknowledgement before
+ proceeding are called stop-and-wait
+
+ 8
+Pay attentions
+ Data traffic is simplex （单工） , but frames do
+ travel in both directions.
+ The communication channel between the two data
+ link layers needs to be capable of bidirectional
+ information transfer.
+  A half- duplex （半双工） physical channel is enough
+ Data flow
+  first the sender sends a frame, then the receiver sends a
+ frame, then the sender sends another frame, then the
+ receiver sends another one, and so on.
+
+ 9
+Simplex Protocol for a Noisy Channel
+ Let us consider the normal situation: a
+ communication channel may make errors.
+ A scheme using timer and acknowledgement:
+  The sender starts a timer after sending a frame.
+  The receiver sends back an acknowledgement
+ only when the incoming frame were correctly
+ received.
+  The sender will retransmit the frame if the timer
+ expired before
+ Positive Acknowledgement with Retrasmission
+ Automatic Repeat reQuest
+
+ 10
+PAR( 主动确认重传 )
+ What is the fatal flaw in the above
+ scheme ?
+  Loss of an acknowledgement
+  duplicated frame
+ How to distinguish a frame being seen for
+ the first time from a retransmission ?
+  Use a sequence number in the header of
+ each frame.
+
+ 11
+Sliding window protocol
+ How to improve efficiency of transmission?
+  full-duplex （全双工）
+  piggybacking （捎带确认）
+  sliding window （滑动窗口）（ flow control ）
+ Sliding window protocol
+  Protocol 4 ： n=1——basic idea of sliding window
+  Protocol 5 ： Go Back n （回退 n 帧）
+  Protocol 6 ： Select Repeat （选择性重传）
+
+ 12
+Sliding window protocol
+ How to achieve full-duplex data transmission ?
+  Two separate simplex data channels
+  One circuit for data in both directions
+ Piggybacking( 捎带确认 )
+  temporarily delay outgoing acknowledgements so
+ that they can get a free ride on the next outgoing
+ data frame
+ How long should the receiver wait for piggybacking?
+  An ad hoc scheme: waiting a fixed number of
+ milliseconds. （ ACK-TIMER ）
+
+ 13
+Sliding window protocol
+ A sequence number is associated with each transmitted frame. Sequence
+ numbers range from 0 up to some maximum (2n - 1) circularly.
+ A window is a list of sequence numbers.
+ The sender maintains a sending window with sequence numbers
+ corresponding to frames that have been sent but are as yet not
+ acknowledged, or can be sent.
+  Whenever a new packet arrives from the network layer, it is given the
+ next highest sequence number, and the upper edge is advanced by one.
+
+  When an acknowledgement comes in, the lower edge is advanced by
+ one.
+ The receiver maintains a receiving window with sequence numbers
+ corresponding to frames it is permitted to accept.
+  When a frame whose sequence number is equal to the lower edge of
+ the window is received, it is passed to the network layer, an
+ acknowledgement is generated, and the window is rotated by one.
+
+ 14
+A sliding window of size 1, with a
+3-bit sequence number
+
+ 初始时 发送了第一帧 接收了第一帧 收到第一
+ 个确认帧
+
+ 15
+Explain
+ Receiver: after receive frame ， check if the sequence
+ number is frame_expected( 预期帧号 ) or not ， if it
+ is ， receive it and frame_expected+1 ， that’s sliding
+ receiving-window （接收窗口）。
+ Sender ： When receive acknowledge frame ，
+ check if ack_number is next_frame_to_send or not ，
+ if it is, get packet from network_layer, and
+ next_frame_to_send+1 ， that’s sliding
+ sending_window
+
+ 16
+Principle of protocol 4
+ 1-bit sliding window protocol （ w=1 ）
+ Window setting
+  Sliding window maximum ： MAX_SEQ = 1
+  Initial value ： seq =0, ack=1 （期待接收 seq=0 ）
+ Window sliding scheme
+  A send frame firstly （ seq=0, ack=1, A0 ）
+  B receive A0 ， send back piggyback-acknowledge （ seq=0, ack=0, B0 ）
+  A receive acknowledge （ to A0 ）， sliding window ， send next frame
+ （ seq=1, ack=0, A1 ）
+ characteristic
+  序列号 seq 和确认值 ack“0”“1” 交替
+  滑动窗口长度 W=1 ，收到确认才移动窗口
+  保证按顺序将接收到的正确帧只一次上交网络层
+
+ 17
+Normal case of protocol 4
+ A B
+发送缓冲区 (0, 1, A0)
+ seq (0, 1, A0)*
+ (0, 0, B0) 接收缓冲区
+ (0, 0, B0)* seq
+ (1, 0, A1)
+ (1, 0, A1)*
+ (1, 1, B1)
+ (1, 1, B1)*
+ (0, 1, A2)
+ (0, 1, A2)*
+ (0, 0, B2)
+ (0, 0, B2)*
+ (1, 0, A3)
+ (1, 0, A3)*
+（ seq ， ack ， (1, 1, B3)
+data ）
+ 18
+Abnormal case 1 ： duplicated
+ A B
+ 期望 seq B =0 (0, 1, A0) 期望 seq A =0
+
+ 超时重传 (0, 1, A0) (0, 1, A0) * 交网络层
+ (0, 0, B0) 期望 seq A =1
+ 期望 acq A =0
+
+ 超时重传 (0, 1, A0) (0, 1, A0) seq Oacq O
+ seq P acq P (0, 0, B0)* (0, 0, B0) 期望 seq A =1
+ 期望 seq B =1 (1, 0, A1)
+
+ (0, 1, A0) seq Oacq O
+ seq Oacq O (0, 0,B0) (0, 0, B0) 期望 seq A =1
+ 期望 seq B =1 (1, 0, A1) (1, 0, A1)* seq P acq P
+ (1, 1, B 1) 期望 seq A =0
+
+ 19
+Abnormal case 1 ： error control
+ A B
+期望(0,0) (0, 1, A0) (0, 1, B0) 期望(0,0)
+ (0, 1, A0)* seqP ackO
+ (0, 0, B0) 期望(1,0)
+seqP ackO (0, 1, B0)*
+期望(1,0) (0, 0, A0)
+丢弃 (0, 0, B0) (0, 0, A0) 丢弃
+期望(1,1) (1, 0, A1) (1, 0, B1) 期望(1,1)
+ (1, 0, A1)* seqP ackO
+ (1, 1, B1) 期望(0,1)
+seqP ackO (1, 0, B1)*
+期望(0,1) (1, 1, A1)
+丢弃 (1, 1, B1) (1, 1, A1) 丢弃
+期望(0,0) (0, 1, A2) (0, 1, B2) 期望(0,0)
+ (0, 1, A2) seqP ackO
+ (0, 0, B2) 期望(1,0)
+
+ 20
+Line utilization rate of
+protocol4 （信道利用率）
+Line utilization rate of protocol 4
+（信道利用率）
+ An assumption in protocol 4: the time is negligible.
+  The transmission time forward or back
+  The processing time for the receiver to handle the incoming
+ frame
+ In fact, the round-trip time can be very large in low rate
+ channel, and the sender is blocked during the period.
+ Line utilization rate:
+  channel capacity is b bps
+  frame size k bits
+  round-trip propagation time R sec
+
+ Line Utilization Rate k/(k  bR)
+ 22
+Example
+ Assumption ：
+  channel capacity b = 50 kbps
+  round-trip propagation R = 500 ms
+  frame size k = 1000 bit
+  Receiver immediately send back acknowledge
+ frame when it receives a frame
+ Question: how much is line utilization rate?
+
+ 23
+Reference key
+ Time for sending frame
+ Tf =k/b = 20 ms
+ Round Trip Time
+ R = 500 ms
+ Time from very-beginning to acknowledgement-back
+ (Tf +R) = 20 + 500 = 520 ms
+ Line utilization rate
+ Tf /(Tf +R) = 20/520 = 3.85 %
+
+ 24
+ Less than 4%
+ 接收方
+
+W=1
+在发送缓冲区只存储 1 个待确认帧。
+
+发送方
+
+ Tf R
+ Tf + R
+
+ 25
+How to improve line utilization ？
+ Increase maximum sliding-window size W:
+ Line utilization = W*Tf / (Tf +R)
+
+ = W* k / (k + bR)
+
+ Utopian case: line utilization rate is up to
+ 100% ， then maximum sliding-window size is:
+ W = (Tf +R) / Tf = 520 / 20 =26
+
+ 26
+ Line utilization rate is 100%
+ 接收方
+
+W = 26
+连续发送、并在发送缓冲区存储 26 个待确认帧。
+
+ 发送方
+
+ Tf + R
+ Tf
+ 管道化（ pipeling ）
+ 27
+Pipeline
+ Allowing the sender to transmit up to w frames
+ before blocking.
+ Whenever the product of bandwidth and round-
+ trip-delay is large, a large window on the sending
+ side is needed.
+ What to do if a frame in the middle of a long stream
+ is damaged or lost?
+  Go back n
+  Selective repeat
+
+ 28
+Protocol 5 ： go back n
+ receiver ：
+ Just discard wrong frame and latter
+ frames( 后续帧 ) （ receiving-window is 1 ）
+ Sender ：
+ Resend wrong frame and latter frames
+Basic idea of protocol 5
+ The receiver's window size is 1, that is to say, the
+ receiver only accepts frames in order.
+ The receiver discards all frames following an error,
+ sending no acknowledgements.
+ After time out, the sender retransmits all
+ unacknowledged frames in order, starting with the
+ damaged or lost one.
+
+ 30
+Construct a data frame
+s.kind=data
+
+s.info=buffer[frame_nr]
+
+s.seq=frame_nr
+
+s.ack=(frame_expected+Max_seq)%(Max_seq+1)
+
+F A C N(S) P/F N(R) Info. FCS F
+ 31
+While (between(ack_expected ,r.ack, next_frame_to_send ))
+ {
+ nbuffered= nbuffered-1 （发送窗口上边界）
+ stop_timer(ack_expected )
+ inc(ack_expected ) （发送窗口下边
+界）
+ }
+
+ 32
+ ack_expected
+
+ ack
+
+ 4 5 6 7 0 1 2 3 4 5 6 7
+
+对方已正常收到 已发送对方还未确认
+
+ 入重发缓冲区
+
+ MAX_SEQ
+ 窗口大小
+ 33
+Protocol 6 ： selective
+repeat
+Receiver ：
+ just discard wrong frame ， and store all latter
+
+ correct frames
+Sender ：
+ Just resend wrong one
+Basic idea of protocol 6
+ Protocol 6 accepts frames out of order but passed packets to
+ the network layer in order.
+  Receives all frames whose sequence number fall within
+ the receiving window
+  Doesn’t pass the frame to the network layer until all the
+ lower-numbered frames have already been delivered to
+ the network layer in the correct order.
+
+ 35
+ An example ：
+ 接收方收到非期望的正确帧－缓存
+ 0 发送 Ack = 15
+ 1
+ 0 Ack = 0
+ 2 Ack = 1
+ 1
+ 3 E
+ 4 3 Ack = 1
+ 5 4 Ack = 1
+ 6 5 Ack = 1
+ 7 6 Ack = 1
+ 8 7 Ack = 1
+ 2 8 接收方缓冲区
+ 9 2
+发送方缓冲区 10 9 2
+ 10 3 D3
+ Seq = 2, D2 11
+ 11 4 D4
+ Seq = 3, D3 12 5 D5
+ 12
+ Seq = 4, D4 13 13 6 D6
+ Seq = 5, D5 14 14 7 D7
+ Seq = 6, D6 15 接收方期望接收确认 15 8
+ Seq = 7, D7 16
+ Seq = 8, D8
+ 17 seq2 ，缓存其后的正确 9
+
+ 帧。
+ 36
+ An example ：
+ 发送方选择帧 seq2 重传
+ 0 发送 Ack = 15
+ 1
+ 0 Ack = 0
+ 2
+ 1 Ack = 1
+ 3
+ E
+ 4 3 Ack = 1
+ 5 4 Ack = 1
+ 6 5 Ack = 1
+ 7 6 Ack = 1
+ 8 7 Ack = 1
+ 2 8 Ack = 1
+ 9 2
+发送方缓冲区
+ 10 9 接收方缓冲区
+Seq = 2, D2 11 10 2
+Seq = 3, D3 12 11 3 D3
+Seq = 4, D4 13 12
+ 4 D4
+Seq = 5, D5 14 13
+ 14
+ 5 D5
+Seq = 6, D6 15
+Seq = 7, D7 确认 15 6 D6
+ 16 7 D7
+Seq = 8, D8 17 8 D8
+ 9
+
+ 37
+An example ：
+接收方收到重传帧 seq2 －排序上交
+ 发送 Ack = 15
+ 0 Ack = 0
+ 0 1 Ack = 1
+ 1 E
+ 2 3 Ack = 1
+ 3 4 Ack = 1
+ 4 5 Ack = 1
+ 5 6 Ack = 1
+ 6 7 Ack = 1
+ 8 Ack = 1
+ 7
+ 2 Ack = 8
+ 8
+ 2 9
+ 10
+ 11
+ 接收方缓冲区
+将帧 seq2 和接收方缓冲区中的帧正 912
+ 1013
+确排序，提交网络层，回送 ack=8 ， 1114
+滑动接收窗口。 确认 1215
+ 13
+ 15
+ 0
+ 1
+ 38
+Function of NAK
+ Negative acknowledgement ( 否定确认 )
+ More efficient than protocol 5
+  Send back NAK for wrong frame to sender ，
+ force sender resend the frame immediately
+ instead of timeout
+
+ 39
+Comparison of error control
+policy and decision of
+sliding-window size
+Comparison of protocol 5&6
+ Go back n (protocol 5)
+  Sender needs large buffer
+  Repeat rate is large (waste bandwidth) ， suit for low-
+ error rate environment
+ Selective repeat (protocol 6)
+  Receiver needs large buffer
+  Repeat rate is small ， suit for bad-quality channel
+
+ 41
+Decision of sliding-window size
+ Protocol 5 （回退 n 帧）
+  MAX_SEQ = 7 （ Seq=0 ～ MAX_SEQ ）
+  W= 7
+ W = MAX_SEQ (sending-window)
+ Protocol 6 （选择重传）
+  MAX_SEQ =7 （ Seq=0 ～ MAX_SEQ ）
+  W=4
+ W= (MAX_SEQ + 1) / 2 (receiving-window)
+
+ 42
+Protocol 5 ： W = 8 ， abnormal
+
+ Seq = 0 0
+ Seq = 1 1
+ Seq = 2 2
+ Seq = 3 3 Ack = 7
+ Seq = 4 4 0 Ack = 0
+ Seq = 5 5 1 Ack = 1
+ Seq = 6 6 2 Ack = 2
+ Seq = 7 7 3 Ack = 3
+ Seq = 0 8 4 Ack = 4
+ Seq = 1 9 5 Ack = 5
+ Seq = 2 10 6 Ack = 6
+ Seq = 3 11 7 Ack = 7
+ Seq = 4 12
+ Seq = 5 13
+ Seq = 6 14
+ Seq = 7 15
+
+ 43
+Protocol 5 ： W = 7 ，
+abnormal
+ Seq = 0
+ 0Seq = 1
+ Seq
+ 1 = 2
+ 2Seq = 3 Ack =
+ 3Seq = 4 0 7Ack =
+ 4Seq = 5 1 0Ack =
+ 5Seq = 6 2 1Ack =
+ 6Seq = 7 3 2Ack =
+ 7Seq = 8 4 3Ack =
+ 0Seq = 9 5 4Ack =
+ 1Seq = 10 6 5Ack =
+ 2Seq = 11 6
+ 3Seq = 12
+ 4Seq = 13
+ 5 14
+
+ 44
+ Protocol 6 ： W=7
+ 接收方缓冲区
+ 0
+ 1
+ 2
+ 3
+ 4
+接收方 5
+ 6
+
+ 发送方缓冲区
+ 0
+ 1
+ 2
+ 0 1 2 3 4 5 6 7
+发送方 3 8 9 10 11 12 13 14 15 16 17 18 19
+ 4
+ 5
+ 6
+
+ 45
+ Protocol 6
+ 接收方缓冲区
+ 7
+ 0
+ 1
+ 2
+ 3
+ 4
+接收方 5 0 1 2 3 4 5 6
+
+ 发送方缓冲区
+ 0 D0
+ 1 D1
+ 2 D2
+ 3 D3
+发送方 0 1 2 3 4 5 6
+ 4 D4
+ 5 D6
+ 6 D6
+
+ 46
+ Protocol 6
+ 接收方缓冲区
+ 7
+ 0 D0
+ 1
+ 2
+ 3
+ 4
+接收方 5 0 1 2 3 4 5 6 0
+
+ 发送方缓冲区
+ 0 D0
+ 1 D1
+发送方 0 1 2 3 4 5 6 0
+ 2 D2
+ 3 D3
+ 4 D4
+ 5 D6
+ 6 D6
+ 47
+Protocol 6
+ 接收方缓冲区
+ 7 D7 第 7 帧正确提交，重传帧 0 被认为是正确
+ 0 D0
+ 1
+ 帧提交，出现重复提交错误。
+ 2
+接收方 3 0 1 2 3 4 5 6 0 7 8 9 10 11 12 13
+ 4
+ 5
+
+ 发送方缓冲区
+ 7 D7
+发送方 0 1 2 3 4 5 6 0 7 8 9 10 11 12 13 0 D8
+ 1 D9
+ 收到第 6 帧的确认，认为 0 ～ 6 被正确接 2 D10
+ 收，发送第 7 ～ 13 帧。 3 D11
+ 4 D12
+ 5 D13
+
+ 48
+No overlapping
+ MAX_SEQ=7
+
+ W=7 W=4
+
+ 49
+Protocol 6 ：
+W=(MAX_SEQ+1)/2
+ 接收方缓冲区
+ 4
+ 5
+ 6
+ 7
+接收方 0 1 2 3
+
+ 发送方缓冲区
+ 0 D0
+发送方 0 1 2 3 1 D1
+ 2 D2
+ 3 D3
+ 发送帧 0~3 等待确认。
+
+ 50
+W-Size difference of 3 protocol
+ One-Bit sliding window (protocol 4):
+  0 <= size of Sending window<=1
+  size of receiving window=1
+ Go-back-N (protocol 5) ：
+  0 <=size of Sending window<=MAX_SEQ
+  size of receiving window=1
+ Selective Repeat (protocol 6) ：
+  0 <= size of Sending window<= (MAX_SEQ+1)/2
+  size of receiving window= (MAX_SEQ+1)/2
+
+ 51
+Summary of this lecture
+ Learn 6 elementary DLL protocol
+ Learn & master sliding-window
+ Learn & master
+ ARQ （自动重复请求） /PAR
+ Learn & master piggybacking( 捎带确认 )
+ Learn pipeline
+ Go back n & selective repeat
+
+ 52
+
