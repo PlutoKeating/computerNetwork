@@ -1,4 +1,4 @@
-# 🌐 Computer Network Cram Station
+# 🌐 计算机网络极速复习电台 (Computer Network Cram Station)
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react" alt="React" />
@@ -7,108 +7,107 @@
   <img src="https://img.shields.io/badge/GitHub_Pages-Ready-brightgreen?style=for-the-badge&logo=github" alt="GitHub Pages" />
 </p>
 
-### 🚀 Conquer Computer Networks in 6 Hours with an Interactive Web App & Exam Vault
+### 🚀 6 小时攻克计算机网络期末考试，配备解耦的交互式 React 测验应用与精炼考点 Wiki
 
-Gearing up for your Computer Networks final exam? Struggling with subnets, TCP congestion control, sliding windows, or CRC check calculations? **Computer Network Cram Station** is your ultimate high-yield study suite, combining a beautiful React single-page app, an interactive exam-style quiz bank, and structured textbook wiki summaries to guarantee a fast and confident exam pass.
+正在备战计算机网络期末考试？被子网划分、TCP 拥塞控制、滑动窗口尺寸或是 CRC 循环冗余校验计算搞得头大？**计算机网络极速复习电台**是您的终极高分速成备考大礼包！它将精美响应式的 React 网页应用、期末考试真题自测题库和高度精炼的协议 Wiki 融为一体，助你秒杀期末考，稳拿高分。
 
 > [!IMPORTANT]
-> ⚡ **Designed for Speed:** Focuses purely on high-frequency exam questions and core concepts across the entire OSI/TCP-IP reference stack. Turn days of confusing lectures into a structured, highly visual 6-stage master plan.
+> ⚡ **直击考点、拒绝冗长：** 过滤掉无意义的铺垫，直奔 OSI 七层/ TCP-IP 五层协议栈的高频核心考点，将厚重的教科书化繁为简，提炼为一份 6 阶段的冲刺白皮书！
 
 ---
 
-## ✨ Key Features
+## ✨ 核心特色
 
-- 📚 **OSI & TCP/IP 6-Stage Master Roadmap:** Structured timeline from Network Architectures, Physical Signal encoding, Link sliding windows, LAN MAC protocols, to IP Subnetting and TCP Congestion control.
-- 📝 **Interactive Exam Quiz Hub:** Practice mixed-choice and short-answer questions compiled from real past papers with immediate feedback, detailed explanations, and math typesetting.
-- 🧠 **Detailed Protocol Wiki:** Highly optimized summaries of complex network protocols (DHCP, ARP, RIP, OSPF, BGP, TCP, UDP, etc.) with state machine diagrams and formula references.
-- 🖥️ **Modern Web App UI:** Fully decoupled React SPA powered by Vite and Tailwind CSS. Responsive, fast, and gorgeous.
-- ⚡ **Zero-Config Deployment:** Ready to build and serve statically on any free hosting platform (Cloudflare Pages, Vercel, or GitHub Pages).
+- 📚 **OSI & TCP/IP 5 层协议栈系统通关图：** 结构清晰的时间线，带你从网络体系结构、物理编码、链路滑动窗口、局域网 MAC 协议一路攻克到 IP 路由算法和传输层 TCP 拥塞控制。
+- 📝 **交互式真题自测引擎：** 包含选择题与简答大题，支持即时自测反馈、深度原理解析与数学计算步骤排版。
+- 🧠 **精炼的核心协议 Wiki：** 归纳整理难点协议（如 DHCP, ARP, RIP, OSPF, BGP, TCP, UDP 等）的状态转移机、数据帧格式和考点计算。
+- 🖥️ **现代化 React 前端界面：** 采用完全解耦的 React SPA 前端，基于 Vite 和 Tailwind CSS 构建，轻量、丝滑、极速加载，移动端访问无缝适配。
+- ⚡ **零配置部署：** 静态文件完全解耦，随时一键免费上线 Cloudflare Pages, Vercel 或 GitHub Pages。
 
 ---
 
-## 📅 The 6-Stage Master Roadmap
+## 📅 6 阶段冲刺路线大纲
 
-| Stage | Focus Layer | Key Protocols & Algorithms Covered | Associated Wiki |
+| 复习阶段 | 考点层级 | 核心协议与算法精讲 | 对应 Wiki 文档 |
 | :--- | :--- | :--- | :--- |
-| **Stage 1** | 计算机网络概述 | OSI 7-layer vs TCP/IP 4-layer model, packet switching delay, service primitives | `ch1_overview_architecture.md` |
-| **Stage 2** | 物理层 | Shannon capacity, Nyquist theorem, encoding (Manchester, NRZ), multiplexing (FDM, TDM, WDM) | `ch2_physical_layer.md` |
-| **Stage 3** | 数据链路层 | Framing (byte/bit stuffing), sliding windows (GBN, SR), error detection (CRC, parity) | `ch3_data_link_layer.md` |
-| **Stage 4** | 介质访问控制子层 | CSMA/CD, CSMA/CA, Ethernet frames, VLANs, Wi-Fi architectures, Bridges & Switches | `ch4_mac_lan.md` |
-| **Stage 5** | 网络层 | IPv4/v6 header, NAT, CIDR subnetting, ARP, DHCP, ICMP, Routing (Link State vs Distance Vector) | `ch5_network_layer.md` |
-| **Stage 6** | 传输层 | Port numbers, UDP checksum, TCP 3-way handshake & 4-way wave, sliding window, Congestion control | `ch6_transport_layer.md` |
+| **阶段 1** | 计算机网络概述 | OSI 七层 vs TCP/IP 四层架构、分组交换时延计算、面向连接与无连接服务 | `ch1_overview_architecture.md` |
+| **阶段 2** | 物理层 | 奈奎斯特定理、香农公式、曼彻斯特编码/差分曼彻斯特编码、信道复用 (FDM/TDM/WDM) | `ch2_physical_layer.md` |
+| **阶段 3** | 数据链路层 | 组帧（字符/比特填充）、滑动窗口协议（GBN、SR 窗口大小关系）、CRC 冗余校验码计算 | `ch3_data_link_layer.md` |
+| **阶段 4** | 介质访问控制子层 | CSMA/CD 退避算法与最小帧长、CSMA/CA 冲突避免、以太网帧格式、局域网交换机/网桥机制 | `ch4_mac_lan.md` |
+| **阶段 5** | 网络层 | IPv4/v6 帧头结构、NAT 端口映射、CIDR 子网划分与超级网、ARP、DHCP、ICMP、路由算法 (RIP/OSPF/BGP) | `ch5_network_layer.md` |
+| **阶段 6** | 传输层 | 熟知端口号、UDP 校验和计算、TCP 三次握手/四次挥手、滑动窗口流量控制、拥塞控制 (慢开始/拥塞避免/快重传/快恢复) | `ch6_transport_layer.md` |
 
 ---
 
-## 🛠️ Project Directory Layout
+## 🛠️ 项目目录结构
 
 ```bash
 computerNetwork/
-├── study-site/             # 💻 Decoupled React+Vite web application
-│   ├── src/                #   └─ Interactive quiz & dashboard frontend code
-│   └── public/             #   └─ Static public assets
-├── references/             # 📚 Study Raw Source Materials
-│   ├── wiki/               #   └─ High-yield chapter-by-chapter Markdown reference summaries
-│   └── quiz_bank.json      #   └─ Curated exam-style question bank
-├── scratch/                # 🛠️ Data ingestion, formatting & text extraction scripts
-├── study_plan.md           # 📅 Integrated exam study roadmap
-├── study_progress.md       # ✍️ Custom notes, error diary, and review progress logs
-└── *.pptx / *.ppt / *.docx # 📂 Original classroom lecture slides & exam question documents
+├── study-site/             # 💻 前端 React+Vite 交互式复习网站（完全解耦）
+│   ├── src/                #   └─ 测验交互、成绩单与面板前端源码
+│   └── public/             #   └─ 静态图片、图标与分发资源
+├── references/             # 📚 极速复习原始核心材料
+│   ├── wiki/               #   └─ 高度精炼的 5 层协议栈章节大纲 Wiki 知识库
+│   └── quiz_bank.json      #   └─ 结构化的期末混合自测题库
+├── scratch/                # 🛠️ PDF 原版课件文本提取、数据解析与自动对齐脚本
+├── study_plan.md           # 📅 计算机网络极速备考路线图说明书
+├── study_progress.md       # ✍️ 个性化错题本、协议疑难梳理与学习追踪记录表
+└── *.pptx / *.docx         # 📂 原版授课 PPT 课件幻灯片、历年期末模拟练习题
 ```
 
 ---
 
-## ⚡ Quick Start
+## ⚡ 快速开始
 
-### 1. Run the Web Application Locally
+### 1. 本地启动交互复习网站
 
-Get the quiz app running on your localhost in 3 simple steps:
+在您的本地电脑上一键开启备考应用：
 
 ```bash
-# Enter the web app directory
+# 进入网站项目文件夹
 cd study-site
 
-# Install Node modules
+# 安装项目依赖包
 npm install
 
-# Run the developer hot-reload server
+# 运行本地开发热更新服务器
 npm run dev
 ```
 
-### 2. Build for Production
+### 2. 编译生产静态包
 
-Compile the production-ready static site:
+导出最优化打包的生产静态资源：
 
 ```bash
 npm run build
 ```
-The optimized web application files will be written to `dist/`, ready to upload to Cloudflare Pages, Vercel, Netlify, or self-host.
+编译输出文件将自动写入 `dist/` 目录下，随后即可直接上传并托管至任意静态网页平台。
 
 ---
 
-## ☁️ Cloudflare Pages Deployment Guide
+## ☁️ Cloudflare Pages 部署说明
 
-This decoupled web application (`study-site/`) is perfectly engineered for seamless hosting on **Cloudflare Pages** with automated CI/CD.
+本项目的 `study-site/` 目录完美适配 **Cloudflare Pages** 自动化流水线，实现代码推送即部署（CI/CD）：
 
-### Step-by-Step Deployment Configuration
+### Step-by-Step 部署配置步骤
 
-1. **Log in to Cloudflare Dashboard:** Go to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages** > **Pages** > **Connect to Git**.
-2. **Select Repository:** Connect your GitHub account and select your `computerNetwork` repository.
-3. **Configure Build Settings:** Enter the following exact settings in the deployment configuration page:
+1. **登录 Cloudflare 控制台：** 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，导航至 **Workers & Pages** -> **Pages** -> **Connect to Git（连接到 Git）**。
+2. **选择 GitHub 仓库：** 绑定您的 GitHub 账号，并选择本仓库 `computerNetwork`。
+3. **填写构建配置字段（核心要点）：** 请严格按照以下表格配置构建设置：
 
-| Configuration Field | Target Setting / Value | Explanation |
+| 配置字段 (Configuration Field) | 目标设置值 (Value) | 字段详解与重要作用 |
 | :--- | :--- | :--- |
-| **Project Name** | `computer-network-study-site` | Your public subdomain (e.g., `computer-network-study-site.pages.dev`) |
-| **Production Branch** | `main` | The default branch to trigger live production deployments |
-| **Framework Preset** | **Vite** | Auto-configures standard Vite single-page application presets |
-| **Root Directory** | `study-site` | **[CRITICAL]** Points Cloudflare to the sub-folder containing the frontend project |
-| **Build Command** | `npm run build` | Compiles the React + TS + Vite project |
-| **Build Output Directory** | `dist` | The folder containing production-ready compiled static HTML/JS/CSS |
+| **Project Name (项目名称)** | `computer-network-study-site` | 用于生成您的二级域名 (如 `computer-network-study-site.pages.dev`) |
+| **Production Branch (生产分支)** | `main` | 触发正式版部署的默认主分支 |
+| **Framework Preset (框架预设)** | **Vite** | 自动加载 Vite 项目的标准依赖和环境预设 |
+| **Root Directory (根目录)** | `study-site` | **[最关键]** 必须指定为解耦的网页子目录，否则构建会失败 |
+| **Build Command (构建命令)** | `npm run build` | 运行 `tsc -b && vite build` 编译 React + TS + Vite 生产包 |
+| **Build Output Directory (构建输出目录)** | `dist` | 编译后生成的静态资源分发包路径 |
 
-4. **Environment Variables (Optional):** If your app uses custom APIs, configure them under the **Environment variables** section.
-5. **Click "Save and Deploy":** Cloudflare will instantly pull your code, install dependencies, run the Vite build, and deploy your site live!
+4. **保存并部署：** 点击 "Save and Deploy"，Cloudflare 将拉取您的代码、自动安装 Node 依赖，并秒级部署上线。
 
 > [!IMPORTANT]
-> Because we have set the **Root Directory** to `study-site`, Cloudflare Pages will run all installation and build commands relative to that subdirectory. Do not set the build command to `cd study-site && npm run build` unless Root Directory is left blank.
+> **关于根目录设置的声明：** 由于我们指定了 **Root Directory** 为 `study-site`，Cloudflare 会自动定位在该子目录中执行依赖安装和打包。请勿在构建命令中填写 `cd study-site && npm run build`。
 
 > [!NOTE]
-> Every commit pushed to your GitHub `main` branch will trigger an automated build and deploy. Preview deployments are also automatically generated for non-main branches!
+> 往后每一次向本仓库的 `main` 分支提交或合并代码，Cloudflare Pages 都会自动捕捉并静默更新部署，确保您的备考网站内容始终保持最新！
