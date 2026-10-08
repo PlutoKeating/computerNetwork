@@ -1,17 +1,11 @@
 import React from 'react';
-import MarkdownRenderer from '../components/MarkdownRenderer';
+import ChapterPage from '../components/ChapterPage';
 import content from '../content/ch7.md?raw';
+import viz from '../components/viz/ch7';
+import { chapters } from '../data/chapters';
 
-const Chapter7: React.FC = () => {
-  return (
-    <article className="max-w-5xl mx-auto px-4 py-8">
-      <header className="mb-8">
-        <h1 className="text-4xl font-extrabold text-slate-900 mb-2">第7章 应用层：DNS</h1>
-        <p className="text-slate-500">域名系统 · DNS 解析 · 应用层协议</p>
-      </header>
-      <MarkdownRenderer content={content} />
-    </article>
-  );
-};
+const meta = chapters.find((c) => c.id === 'ch7')!;
+
+const Chapter7: React.FC = () => <ChapterPage title={meta.title} subtitle={meta.subtitle} content={content} viz={viz} />;
 
 export default Chapter7;

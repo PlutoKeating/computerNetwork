@@ -1,11 +1,16 @@
 import React from 'react';
-import { NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
+import { Suspense, useEffect } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BookOpen, GraduationCap } from 'lucide-react';
 import { chapters } from './data/chapters';
 
 const App: React.FC = () => {
-  const location = useLocation();
-  const isRoot = location.pathname === '/';
+  const { pathname, hash } = useLocation();
+
+  // New page without an anchor: start at the top.
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -18,7 +23,7 @@ const App: React.FC = () => {
               </div>
               <div>
                 <h1 className="text-lg font-bold text-slate-900">计算机网络 · 期末冲刺</h1>
-                <p className="text-xs text-slate-500">知识点 · 例题 · 解析 一站式复习</p>
+                <p className="text-xs text-slate-500">按 Review 2026 IFT 考点整理 · 图解 · 动画 · 例题</p>
               </div>
             </div>
             <a
@@ -45,7 +50,7 @@ const App: React.FC = () => {
                   }`
                 }
               >
-                第{ch.num}章
+                {ch.nav}
               </NavLink>
             ))}
           </nav>
@@ -53,14 +58,15 @@ const App: React.FC = () => {
       </header>
 
       <main className="max-w-7xl mx-auto">
-        {isRoot && <Navigate to="/chapter-1" replace />}
-        <Outlet />
+        <Suspense fallback={<div className="flex items-center justify-center h-64 text-slate-500">加载中...</div>}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 py-6 text-center text-sm text-slate-500">
           <p>计算机网络期末复习网站 · 基于课件与习题整理</p>
-          <p className="mt-1">🟢 来自资料 · 🟡 AI补充 · 请以老师讲义为准</p>
+          <p className="mt-1">考点来源：复习 PPT、复习问答文档、课堂小测、实验指导书 · 请以老师讲义为准</p>
         </div>
       </footer>
     </div>

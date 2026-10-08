@@ -1,144 +1,185 @@
-# 第1章 计算机网络概述与体系结构
+> 🎯 **本章考点**：[什么是计算机网络](#what-is-network) · [网络分类 LAN/MAN/WAN](#network-category) · [拓扑结构 Topology](#topology) · [参考模型 Reference model](#reference-model) · [TCP/IP VS. OSI](#tcpip-vs-osi) · [分层结构的优点](#layer-benefits) · [各层 PDU 名称](#pdu) · [服务与协议 Service VS. Protocol](#service-vs-protocol) · [DLL & NL：逐跳与端到端](#dll-vs-nl)
 
-## 1.1 什么是计算机网络
+## 1.1 什么是计算机网络 What is computer network {#what-is-network}
 
-> 🟢 **来自资料**：课件 Chapter1-1 / Chapter1-2
+**计算机网络（computer network）是一组互连的、自主的计算机，它们可以互相交换数据、共享资源。**
 
-**计算机网络（Computer Network）** 是自主计算机（autonomous computers）的互联集合，核心目标是实现信息交换与资源共享（information exchange and resource sharing）。
+> A computer network is a collection of interconnected autonomous computers that can exchange data and share resources with each other.
 
-- **自主（Autonomous）**：每台计算机可独立运行，不依赖中央控制。
-- **互联（Interconnected）**：通过传输介质（transmission media）、通信设备（communication devices）和协议（protocols）实现数据交换。
+中文教材的完整说法：把地理位置不同、具有独立功能的多台计算机及外部设备，用通信线路和通信设备连起来，在网络操作系统、网络管理软件和**网络通信协议**的管理下，实现**资源共享**和**信息传递**的计算机系统。
 
-现代意义上的网络已演变为“网络就是计算机（The network is the computer）”——复杂、分布式、无处不在。
+抓住三个关键词：
 
-### 网络的演变
-1. 通信网络（Telecommunication Network，如电话网）
-2. 计算机网络（Computer Network，主机互联）
-3. 互联网（Internet / NGI / NGN）
-4. 传感器网络（Sensor Network）、物联网（Internet of Things, IoT）等
+| 关键词 | 含义 | 判断方法 |
+|---|---|---|
+| 自主 autonomous | 每台计算机能独立工作 | 拔掉网线后它还能自己运行程序 |
+| 互连 interconnected | 通过线路和设备连接，能交换信息 | 两台机器之间能收发数据 |
+| 共享 sharing | 目标是资源共享和信息传递 | 共享文件、打印机、数据 |
 
----
+网络由两部分组成：**硬件**（计算机、路由器、交换机、线缆）和**软件**（协议、应用程序）。
 
-## 1.2 计算机网络的分类
+**例子**：宿舍里两台笔记本用网线连到同一台交换机，能互传文件，这是计算机网络。一台大型主机带几十个只能显示字符的终端，终端离开主机无法工作（不自主），这不算计算机网络。
 
-### 按覆盖范围
-| 类型 | 英文 | 范围 | 典型场景 |
-|------|------|------|----------|
-| 个域网 | PAN（Personal Area Network） | 身边几米 | 蓝牙（Bluetooth）、USB |
-| 局域网 | LAN（Local Area Network） | 一栋楼/校园 | 办公室、宿舍 |
-| 城域网 | MAN（Metropolitan Area Network） | 一个城市 | 高校城域网 |
-| 广域网 | WAN（Wide Area Network） | 跨城市/国家 | Internet 骨干 |
+## 1.2 网络分类：LAN / MAN / WAN {#network-category}
 
-### 按拓扑结构（Topology）
-- **总线型（Bus）**：所有节点共享一条信道，早期以太网（Ethernet）。
-- **星型（Star）**：所有节点连接中心设备（交换机/集线器），现代 LAN 主流。
-- **环型（Ring）**：令牌环网（Token Ring）。
-- **网状型（Mesh）**：WAN/骨干网，高可靠性。
+按**地理范围**分为三类。范围越大，速度越低、越依赖公共设施。
 
-### 按通信方式
+| 类型 | 英文 | 覆盖范围 | 速度 | 成本与归属 | 例子 |
+|---|---|---|---|---|---|
+| 局域网 | LAN（Local Area Network） | 一栋楼、一个校园 | 高 | 低成本，私有 | 实验室、宿舍网 |
+| 城域网 | MAN（Metropolitan Area Network） | 一个城市 | 中等 | 连接多个 LAN | 城市有线电视网、高校城域网 |
+| 广域网 | WAN（Wide Area Network） | 国家、大陆 | 较低 | 使用公共基础设施（运营商线路） | Internet 骨干网 |
+
+## 1.3 拓扑结构 Topology {#topology}
+
+拓扑结构描述设备之间**怎样连线**。考试要求认识五种：
+
+```viz
+topologies
+```
+
+| 拓扑 | 连接方式 | 优点 | 缺点 |
+|---|---|---|---|
+| 总线型 Bus | 所有设备共享一条通信线路 | 布线简单、省线 | 同一时刻只能一台发送；主干断了全网断 |
+| 星型 Star | 所有设备连到中心集线器/交换机 | 易管理、单点故障只影响一台设备 | 中心设备坏了全网断 |
+| 环型 Ring | 设备首尾相连成闭合环路，数据单向传输 | 无冲突，传输时间可预测 | 一处断开影响整个环 |
+| 网状型 Mesh | 每台设备都与其他所有设备相连 | 路径多，可靠性最高 | 链路多、成本高：n 台需 n(n−1)/2 条 |
+| 树型 Tree | 层次结构，结合总线和星型 | 易扩展，适合分级管理 | 根节点故障影响下层 |
+
+现代局域网主要用星型（交换机在中心），WAN 骨干多用网状型。
+
+## 1.4 参考模型 Reference model：OSI 七层 {#reference-model}
+
+**参考模型是一个概念框架，用来说明网络通信分成哪些层、每层做什么。** 考试中的参考模型指 **OSI（Open Systems Interconnection，开放系统互连）模型**，它把通信分为 7 层。
+
+| 层 | 名称 | 核心功能 | 典型协议/设备 |
+|---|---|---|---|
+| 7 | 应用层 Application | 为应用程序提供网络服务 | HTTP、FTP、SMTP、DNS |
+| 6 | 表示层 Presentation | 数据格式转换、加密、压缩 | JPEG、TLS |
+| 5 | 会话层 Session | 建立、管理、结束会话 | RPC |
+| 4 | 传输层 Transport | 进程到进程（端到端）的传输 | TCP、UDP |
+| 3 | 网络层 Network | 寻址和路由，把分组从源主机送到目的主机 | IP、路由器 |
+| 2 | 数据链路层 Data Link | 成帧、差错检测，在相邻节点间传帧 | Ethernet、PPP、交换机 |
+| 1 | 物理层 Physical | 在介质上传输比特 | 双绞线、光纤、集线器 |
+
+记忆口诀（自上而下）：**应 表 会 传 网 数 物**。
+
+## 1.5 TCP/IP 与 OSI 对比 TCP/IP VS. OSI {#tcpip-vs-osi}
+
+TCP/IP 模型有 4 层：**网络接口层 → 网际层 → 传输层 → 应用层**（自下而上）。OSI 的会话层、表示层并入 TCP/IP 的应用层；OSI 的物理层、数据链路层对应 TCP/IP 的网络接口层。
+
+```viz
+osi-tcpip
+```
+
+**五点主要区别**（来自考试文档）：
+
+| # | OSI | TCP/IP |
+|---|---|---|
+| 1 | 理论/标准模型 | 实际实现，广泛使用 |
+| 2 | 7 层 | 4 层（会话层、表示层并入应用层） |
+| 3 | 传输层只支持面向连接 | 传输层同时支持面向连接（TCP）和无连接（UDP） |
+| 4 | 先有模型，后有协议 | 先有协议，模型与协议同步形成 |
+| 5 | 更通用、更全面 | 更具体，只适合 TCP/IP 协议族 |
+
+补充第 3 点的完整对照：网络层上 OSI 两种服务都支持，TCP/IP 只有无连接的 IP；传输层上 OSI 只有面向连接，TCP/IP 两种都有。
+
+## 1.6 分层结构的优点 Benefits of layered structure {#layer-benefits}
+
+分层把复杂的通信问题拆成几个小问题，每层只管一件事。考试文档列出 6 点：
+
+| 优点 | 含义 | 例子 |
+|---|---|---|
+| 1. 模块化 Modularity | 每层功能明确，易设计、易维护 | 写 TCP 的人不用懂网卡电路 |
+| 2. 抽象性 Abstraction | 下层对上层隐藏复杂性 | 浏览器只调用 socket，看不到路由过程 |
+| 3. 互操作性 Interoperability | 标准接口让不同厂商的设备协同工作 | 华为路由器和思科路由器能互通 |
+| 4. 灵活性 Flexibility | 一层的变化不影响其他层 | 网线换成 Wi-Fi，浏览器和 TCP 不用改 |
+| 5. 易于故障排查 Easier Troubleshooting | 问题可以定位到具体某一层 | 能 ping 通 IP 但打不开网页 → 查应用层/DNS |
+| 6. 协议独立性 Protocol Independence | 上层不需要知道下层如何实现 | 同一个 HTTP 跑在 IPv4 或 IPv6 上都可以 |
+
+## 1.7 各层 PDU 名称 PDU names {#pdu}
+
+**PDU（Protocol Data Unit，协议数据单元）是每一层交换的数据单位。** 数据向下传递时，每层加上自己的头部（数据链路层还加尾部），这个过程叫**封装**；接收方逐层去掉头部，叫**解封装**。
+
+| 层 | PDU 名称 | 英文 |
+|---|---|---|
+| 应用层 / 表示层 / 会话层 | 报文 / 数据 | Message / Data |
+| 传输层 | 段（TCP）/ 数据报（UDP） | Segment / Datagram |
+| 网络层 | 分组 / 数据报 | Packet / Datagram |
+| 数据链路层 | 帧 | Frame |
+| 物理层 | 比特 / 符号 | Bit / Symbol |
+
+“数据报”一词出现两次：UDP 的 PDU 和 IP 的 PDU 都可以叫数据报，答题时注明是哪一层。
+
+**例子**：浏览器发出请求 `GET /`（报文）→ 加 TCP 头成为段 → 加 IP 头成为分组 → 加以太网帧头和 FCS 帧尾成为帧 → 网卡把帧变成比特发出。下面 [1.9 节的动画](#dll-vs-nl) 逐步展示了这个过程。
+
+## 1.8 服务与协议 Service VS. Protocol {#service-vs-protocol}
+
+- **服务（Service）**：某一层**向它的上一层**提供的功能，定义上层能用哪些操作。服务是**垂直**的（相邻层之间）。
+- **协议（Protocol）**：**不同机器上同一层**的对等实体之间，关于数据格式、发送和接收的一组规则。协议是**水平**的。
+
+关键区别：**服务定义“做什么”（WHAT），协议定义“怎么做”（HOW）。**
+
+```viz
+service-protocol
+```
+
+| 对比项 | 服务 Service | 协议 Protocol |
+|---|---|---|
+| 方向 | 垂直：第 N 层 → 第 N+1 层 | 水平：机器 1 的第 N 层 ↔ 机器 2 的第 N 层 |
+| 关注点 | 做什么（WHAT） | 怎么做（HOW） |
+| 对上层是否可见 | 可见（通过层间接口调用） | 不可见 |
+| 能否更换 | 服务不变时上层不受影响 | 可以换协议，只要提供的服务不变 |
+
+**例子**：传输层向应用层提供“可靠、有序的字节流”服务（做什么）。TCP 协议用序列号、确认和超时重传来实现这个服务（怎么做）。
+
+## 1.9 DLL & NL：逐跳与端到端 {#dll-vs-nl}
+
+复习 PPT 专门用一页图对比数据链路层（DLL）和网络层（NL）：
+
+- **数据链路层只负责一段链路（hop-to-hop）**：把帧从一个节点送到**相邻**节点。每过一个路由器，旧帧被拆掉，新帧重新封装，帧头里的地址每跳都变。
+- **网络层负责从源主机到目的主机（host-to-host）**：分组经过多个路由器，每个路由器查路由表选下一跳。IP 头中的源/目的地址全程不变。
+- **路由器只实现 1–3 层**；传输层及以上只在两端主机上运行。
+
+点击播放，观察 PDU 名称的变化和帧头地址的变化：
+
+```viz
+layer-journey
+```
+
+| 对比项 | 数据链路层 DLL | 网络层 NL |
+|---|---|---|
+| 范围 | 相邻两节点，一跳 | 源主机到目的主机，多跳 |
+| PDU | 帧 Frame | 分组 Packet |
+| 地址 | MAC 地址，每跳改变 | IP 地址，全程不变 |
+| 设备 | 交换机、网卡 | 路由器 |
+| 主要任务 | 成帧、差错检测、流量控制 | 路由选择、分组转发 |
+
+## 附录：暂未被考试重点覆盖 {#appendix}
+
+> 📎 以下内容未出现在 Review 2026 IFT 考点中，保留供查阅。
+
+### 个域网 PAN
+
+PAN（Personal Area Network）覆盖身边几米，如蓝牙耳机、手环。
+
+### 按通信方式分类
+
 - **单播（Unicast）**：一对一。
 - **广播（Broadcast）**：一对所有。
 - **组播（Multicast）**：一对一组。
 
----
+### 吞吐量与数据速率
 
-## 1.3 带宽、吞吐量与速率
+- **吞吐量（Throughput）**：实际测得的传输速率，受拥塞和协议开销影响，通常小于链路速率。
+- 网络中速率单位用十进制：$1\ \text{Kbps} = 10^3\ \text{bps}$，$1\ \text{Mbps} = 10^6\ \text{bps}$。
+- 带宽（Hz）与数据速率（bps）的区别见 [第 2 章 Hz 与 bps](/chapter-2#hz-bps)。
 
-> 🟢 **来自资料**：课件 Chapter1-1
+### 标准化组织
 
-### 带宽 Bandwidth
-带宽原指信号频率范围，单位为 Hz；在网络工程中常指**数据传输能力（data transmission capacity）**，单位为 bps（bits per second，比特每秒）。
-
-### 吞吐量 Throughput
-实际测得的传输速率，受网络拥塞（congestion）、协议开销（protocol overhead）等影响。
-
-### 数据率 Data Rate
-单位时间内传输的比特数，常见单位：
-- Kbps、Mbps、Gbps
-- 注意：$1\ \text{Kbps} = 10^3\ \text{bps}$（网络中通常用十进制）
-
----
-
-## 1.4 网络体系结构
-
-### 为什么分层？
-网络通信复杂，分层（layering）可以：
-1. 降低设计复杂度（reduce design complexity）
-2. 各层独立演进（independent evolution）
-3. 便于标准化（standardization）和互操作（interoperability）
-
-### OSI 七层参考模型（OSI Seven-Layer Reference Model）
-| 层号 | 名称 | 英文 | 核心功能 | 典型协议/设备 | PDU |
-|------|------|------|----------|---------------|-----|
-| 7 | 应用层 | Application Layer | 为应用程序提供网络服务 | HTTP、FTP、SMTP、DNS | 报文 Message |
-| 6 | 表示层 | Presentation Layer | 数据格式转换、加密压缩 | JPEG、MPEG、SSL/TLS | 报文 Message |
-| 5 | 会话层 | Session Layer | 建立、管理、终止会话 | NetBIOS、RPC | 报文 Message |
-| 4 | 传输层 | Transport Layer | 端到端可靠/不可靠传输 | TCP、UDP | 段 Segment / 数据报 Datagram |
-| 3 | 网络层 | Network Layer | 寻址、路由、分组转发 | IP、ICMP、OSPF、BGP、路由器（Router） | 分组 Packet / 数据报 Datagram |
-| 2 | 数据链路层 | Data Link Layer | 成帧、差错控制、介质访问 | Ethernet、PPP、HDLC、交换机（Switch） | 帧 Frame |
-| 1 | 物理层 | Physical Layer | 比特流传输、电气/机械特性 | 双绞线、光纤、集线器（Hub）、中继器（Repeater） | 比特 Bit |
-
-> **PDU（Protocol Data Unit，协议数据单元）**：每一层对数据的称呼不同，见上表。
-
-### 网络体系结构示意图
-
-```mermaid
-graph TD
-    A[应用层 Application] --> B[表示层 Presentation]
-    B --> C[会话层 Session]
-    C --> D[传输层 Transport]
-    D --> E[网络层 Network]
-    E --> F[数据链路层 Data Link]
-    F --> G[物理层 Physical]
-```
-
-### TCP/IP 四层模型
-| 层 | 英文 | 对应 OSI | 核心协议 |
-|----|------|----------|----------|
-| 应用层 | Application Layer | 5-7 | HTTP、FTP、SMTP、DNS |
-| 传输层 | Transport Layer | 4 | TCP、UDP |
-| 网际层 | Internet Layer | 3 | IP、ICMP、ARP、OSPF、BGP |
-| 网络接口层 | Network Interface Layer | 1-2 | Ethernet、Wi-Fi、PPP |
-
-### 服务 vs 协议（Service vs. Protocol）
-- **服务（Service）**：下层为上层提供的功能，垂直方向（vertical）。
-- **协议（Protocol）**：对等实体（peer entities）间通信的规则，水平方向（horizontal）。
-
-> 口诀：**协议管“怎么传”，服务管“传什么”。**
-
-### 封装与解封装（Encapsulation / Decapsulation）
-数据从上往下传递时逐层加头部（header）进行**封装（Encapsulation）**，从下往上传递时逐层去头部进行**解封装（Decapsulation）**。
-
----
-
-## 1.5 标准化组织
-
-| 组织 | 全称 | 英文全称 | 作用 |
-|------|------|----------|------|
-| ISO | 国际标准化组织 | International Organization for Standardization | OSI 模型 |
-| IEEE | 电气电子工程师学会 | Institute of Electrical and Electronics Engineers | 802 系列局域网标准 |
-| IETF | 互联网工程任务组 | Internet Engineering Task Force | RFC、TCP/IP 协议 |
-| ITU-T | 国际电信联盟电信标准化部门 | International Telecommunication Union - Telecommunication Standardization Sector | 通信标准 |
-| W3C | 万维网联盟 | World Wide Web Consortium | Web 标准 |
-
----
-
-## 1.6 典型例题与解析
-
-### 例题1：OSI 与 TCP/IP 对比
-**题目**：OSI 模型和 TCP/IP 模型的主要区别是什么？
-
-**解析**：
-1. OSI 七层，TCP/IP 四层。
-2. OSI 先有模型后有协议，TCP/IP 先有协议后有模型。
-3. OSI 支持多种网络层服务（面向连接/无连接），TCP/IP 核心是无连接的 IP。
-4. OSI 表示层、会话层在 TCP/IP 中并入应用层。
-
-### 例题2：分层优点
-**题目**：简述网络分层的好处。
-
-**答案要点**：
-- 各层独立，便于实现和维护
-- 促进标准化
-- 下层服务对上层透明（transparency）
-- 便于故障定位（troubleshooting）
+| 组织 | 全称 | 作用 |
+|---|---|---|
+| ISO | International Organization for Standardization | 制定 OSI 模型 |
+| IEEE | Institute of Electrical and Electronics Engineers | 802 系列局域网标准（如 802.3 以太网） |
+| IETF | Internet Engineering Task Force | 发布 RFC，制定 TCP/IP 协议 |
+| ITU-T | International Telecommunication Union – Telecommunication Standardization Sector | 电信标准 |

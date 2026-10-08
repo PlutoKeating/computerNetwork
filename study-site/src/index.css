@@ -11,67 +11,9 @@ body {
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-.prose h1 {
-  @apply text-3xl font-bold text-slate-900 mt-8 mb-4;
-}
-
-.prose h2 {
-  @apply text-2xl font-semibold text-slate-800 mt-6 mb-3;
-}
-
-.prose h3 {
-  @apply text-xl font-semibold text-slate-700 mt-5 mb-2;
-}
-
-.prose p {
-  @apply text-slate-700 leading-relaxed mb-4;
-}
-
-.prose ul {
-  @apply list-disc list-inside mb-4 text-slate-700;
-}
-
-.prose ol {
-  @apply list-decimal list-inside mb-4 text-slate-700;
-}
-
-.prose li {
-  @apply mb-1;
-}
-
-.prose table {
-  @apply w-full border-collapse mb-6;
-}
-
-.prose th,
-.prose td {
-  @apply border border-slate-300 px-4 py-2 text-left;
-}
-
-.prose th {
-  @apply bg-slate-100 font-semibold text-slate-800;
-}
-
-.prose blockquote {
-  @apply border-l-4 border-blue-500 pl-4 italic text-slate-600 mb-4;
-}
-
-.prose code {
-  @apply bg-slate-100 text-rose-600 px-1 py-0.5 rounded text-sm;
-}
-
-.prose pre {
-  @apply bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto mb-4;
-}
-
-.prose pre code {
-  @apply bg-transparent text-slate-100;
-}
-
+/* Element styling lives in MarkdownRenderer; only structural fixes here. */
 .prose pre:has(.mermaid-diagram),
-.prose pre:has(.mermaid),
-.prose pre:has(svg),
-.prose pre:has(div):has(svg) {
+.prose pre:has(svg) {
   background: transparent;
   padding: 0;
   margin: 0;
@@ -80,5 +22,12 @@ body {
 }
 
 .prose .katex-display {
-  @apply my-4 overflow-x-auto;
+  @apply my-4 overflow-x-auto overflow-y-hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }

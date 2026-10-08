@@ -1,9 +1,10 @@
-import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import './index.css'
 import App from './App'
 
+const Overview = lazy(() => import('./pages/Overview'))
 const Chapter1 = lazy(() => import('./pages/Chapter1'))
 const Chapter2 = lazy(() => import('./pages/Chapter2'))
 const Chapter3 = lazy(() => import('./pages/Chapter3'))
@@ -11,12 +12,15 @@ const Chapter4 = lazy(() => import('./pages/Chapter4'))
 const Chapter5 = lazy(() => import('./pages/Chapter5'))
 const Chapter6 = lazy(() => import('./pages/Chapter6'))
 const Chapter7 = lazy(() => import('./pages/Chapter7'))
+const Lab = lazy(() => import('./pages/Lab'))
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
     children: [
+      { index: true, element: <Navigate to="/overview" replace /> },
+      { path: 'overview', element: <Overview /> },
       { path: 'chapter-1', element: <Chapter1 /> },
       { path: 'chapter-2', element: <Chapter2 /> },
       { path: 'chapter-3', element: <Chapter3 /> },
@@ -24,6 +28,8 @@ const router = createBrowserRouter([
       { path: 'chapter-5', element: <Chapter5 /> },
       { path: 'chapter-6', element: <Chapter6 /> },
       { path: 'chapter-7', element: <Chapter7 /> },
+      { path: 'lab', element: <Lab /> },
+      { path: '*', element: <Navigate to="/overview" replace /> },
     ],
   },
 ], {
@@ -32,8 +38,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Suspense fallback={<div className="flex items-center justify-center h-screen text-slate-500">加载中...</div>}>
-      <RouterProvider router={router} />
-    </Suspense>
+    <RouterProvider router={router} />
   </StrictMode>,
 )
