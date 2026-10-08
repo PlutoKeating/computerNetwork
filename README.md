@@ -14,6 +14,18 @@
 > [!IMPORTANT]
 > ⚡ **直击考点、拒绝冗长：** 过滤掉无意义的铺垫，直奔 OSI 七层/ TCP-IP 五层协议栈的高频核心考点，将厚重的教科书化繁为简，提炼为一份 6 阶段的冲刺白皮书！
 
+> [!TIP]
+> 🌍 **在线复习全解站点：** <https://computernetwork.milanolibrary.plutokeating.beer/>
+
+---
+
+## 🔧 运维细则
+
+- **托管平台：** 本项目已挂载至 **Cloudflare Pages**，由 `study-site/` 目录构建产出。
+- **线上域名：** <https://computernetwork.milanolibrary.plutokeating.beer/> ，对外提供计算机网络复习全解站点。
+- **发布流程：** 将更新推送（`git push`）到 GitHub 远程仓库的 `main` 分支后，会**立即触发** Cloudflare Pages 自动构建与部署，线上内容随之更新，无需任何手动操作。
+- **注意事项：** 推送前请先在本地执行 `npm run build` 确认构建通过，避免构建失败导致线上内容未能更新；部署状态可在 Cloudflare Dashboard 的 Pages 项目中查看。
+
 ---
 
 ## ✨ 核心特色
