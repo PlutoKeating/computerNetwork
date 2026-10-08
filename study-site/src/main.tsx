@@ -13,6 +13,7 @@ const Chapter5 = lazy(() => import('./pages/Chapter5'))
 const Chapter6 = lazy(() => import('./pages/Chapter6'))
 const Chapter7 = lazy(() => import('./pages/Chapter7'))
 const Lab = lazy(() => import('./pages/Lab'))
+const Glossary = lazy(() => import('./pages/Glossary'))
 
 const router = createBrowserRouter([
   {
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: 'chapter-6', element: <Chapter6 /> },
       { path: 'chapter-7', element: <Chapter7 /> },
       { path: 'lab', element: <Lab /> },
+      { path: 'glossary', element: <Glossary /> },
       { path: '*', element: <Navigate to="/overview" replace /> },
     ],
   },

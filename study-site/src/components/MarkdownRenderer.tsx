@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
 import mermaid from 'mermaid';
 import { useLocation, Link } from 'react-router-dom';
 import type { VizRegistry } from './viz/kit';
+import Term from './Term';
 
 interface MarkdownRendererProps {
   content: string;
@@ -112,6 +113,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, viz = {} }
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
+        urlTransform={(url) => (url.startsWith('term:') ? url : defaultUrlTransform(url))}
         components={{
           h1: H1,
           h2: H2,
@@ -122,7 +124,9 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, viz = {} }
           ol: ({ children }) => <ol className="list-decimal pl-6 mb-4 text-slate-700">{children}</ol>,
           li: ({ children }) => <li className="mb-1">{children}</li>,
           a: ({ href = '', children }) =>
-            href.startsWith('/') ? (
+            href.startsWith('term:') ? (
+              <Term id={href.slice(5)}>{children}</Term>
+            ) : href.startsWith('/') ? (
               <Link to={href} className="text-blue-600 hover:underline">
                 {children}
               </Link>

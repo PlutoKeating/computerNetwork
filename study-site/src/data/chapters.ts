@@ -17,4 +17,5 @@ export const chapters: Chapter[] = [
   { id: 'ch6', nav: '第6章 传输层', title: '第6章 传输层', subtitle: 'TCP · UDP · 伪头部', path: '/chapter-6' },
   { id: 'ch7', nav: '第7章 应用层', title: '第7章 应用层', subtitle: 'DNS', path: '/chapter-7' },
   { id: 'lab', nav: '实验', title: '实验课考点', subtitle: '三次握手 · 序列号 · ARP/ICMP · 路由器配置 · 静态/动态路由 · Socket', path: '/lab' },
+  { id: 'glossary', nav: '术语表', title: '英文术语表', subtitle: '缩写全称 · 逐词翻译 · 大白话解释', path: '/glossary' },
 ];
