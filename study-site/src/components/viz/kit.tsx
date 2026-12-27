@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 /** Props every viz component receives: key=value pairs parsed from the ```viz fence line. */
 export interface VizProps {
@@ -10,20 +10,20 @@ export type VizRegistry = Record<string, React.FC<VizProps>>;
 
 /** Shared palette so all diagrams look like one system. */
 export const C = {
-  blue: '#2563eb',
-  blueSoft: '#dbeafe',
-  green: '#16a34a',
-  greenSoft: '#dcfce7',
-  red: '#dc2626',
-  redSoft: '#fee2e2',
-  amber: '#d97706',
-  amberSoft: '#fef3c7',
-  violet: '#7c3aed',
-  violetSoft: '#ede9fe',
-  slate: '#475569',
-  slateSoft: '#f1f5f9',
-  line: '#cbd5e1',
-  ink: '#0f172a',
+  blue: '#2f6f8f',
+  blueSoft: '#d3e3f0',
+  green: '#2f7a55',
+  greenSoft: '#cfe8da',
+  red: '#b3401c',
+  redSoft: '#f8d3c1',
+  amber: '#9e4a24',
+  amberSoft: '#ffeb9c',
+  violet: '#795a90',
+  violetSoft: '#efe6f0',
+  slate: '#625b45',
+  slateSoft: '#fdf9ea',
+  line: '#c8c3b2',
+  ink: '#2b2b2b',
 };
 
 export const VizCard: React.FC<{
@@ -31,16 +31,43 @@ export const VizCard: React.FC<{
   hint?: React.ReactNode;
   controls?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ title, hint, controls, children }) => (
-  <figure className="not-prose my-6 rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-    <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2">
-      <span className="text-sm font-semibold text-slate-800">▶ {title}</span>
-      {controls && <div className="flex flex-wrap items-center gap-2">{controls}</div>}
-    </figcaption>
-    <div className="p-4 overflow-x-auto">{children}</div>
-    {hint && <div className="border-t border-slate-100 px-4 py-2 text-sm text-slate-600">{hint}</div>}
-  </figure>
-);
+}> = ({ title, hint, controls, children }) => {
+  const stage = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const expanded = wide && zoom;
+
+  // Large diagrams retain their own coordinate system and playback when enlarged.
+  useEffect(() => {
+    const area = stage.current!;
+    const observer = new ResizeObserver(() => {
+      const diagrams = Array.from(area.querySelectorAll<SVGSVGElement>('svg[viewBox]'));
+      for (const svg of diagrams) svg.style.setProperty('--diagram-width', svg.viewBox.baseVal.width + 'px');
+      setWide(diagrams.some(svg => svg.viewBox.baseVal.width > area.clientWidth + 1));
+    });
+    observer.observe(area);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <figure className="anim">
+      <figcaption>
+        <span>{title}</span>
+        {wide && (
+          <button type="button" className="viz-button" aria-pressed={expanded} onClick={() => setZoom(!zoom)}>
+            {expanded ? '适应宽度' : '放大图示'}
+          </button>
+        )}
+      </figcaption>
+      {controls}
+      {expanded && <small>← 图示较宽，可左右滑动 →</small>}
+      <div ref={stage} className={expanded ? 'stage expanded' : 'stage'} tabIndex={expanded ? 0 : undefined}>
+        {children}
+      </div>
+      {hint && <div className="why" aria-live="polite">{hint}</div>}
+    </figure>
+  );
+};
 
 export const Btn: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }> = ({
   active,
@@ -50,11 +77,8 @@ export const Btn: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { act
   <button
     type="button"
     {...rest}
-    className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 ${
-      active
-        ? 'border-blue-600 bg-blue-600 text-white'
-        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-    } ${className}`}
+    className={`viz-button ${className}`}
+    aria-pressed={active}
   />
 );
 
@@ -69,7 +93,7 @@ export function Seg<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap gap-1">
+    <div className="modes">
       {options.map((o) => (
         <Btn key={o.value} active={o.value === value} onClick={() => onChange(o.value)}>
           {o.label}
@@ -84,11 +108,11 @@ export const TextInput: React.FC<React.InputHTMLAttributes<HTMLInputElement> & {
   className = '',
   ...rest
 }) => (
-  <label className="inline-flex items-center gap-1 text-xs text-slate-600">
+  <label className="viz-input">
     {label}
     <input
       {...rest}
-      className={`rounded-md border border-slate-300 px-2 py-1 font-mono text-xs text-slate-800 focus:border-blue-500 focus:outline-none ${className}`}
+      className={className}
     />
   </label>
 );
@@ -144,23 +168,27 @@ export function useStepper(total: number, ms = 1200) {
 
 /** Standard play / step / reset controls bound to a useStepper instance. */
 export const StepControls: React.FC<{ st: ReturnType<typeof useStepper> }> = ({ st }) => (
-  <div className="inline-flex items-center gap-1">
-    <Btn onClick={st.prev} disabled={st.step === 0} aria-label="上一步">
-      <SkipBack size={12} />
+  <div className="controls">
+    <Btn className="play" onClick={st.toggle}>
+      {st.playing ? '暂停' : st.step === st.total - 1 ? '重播' : '播放'}
     </Btn>
-    <Btn onClick={st.toggle} active={st.playing} aria-label={st.playing ? '暂停' : '播放'}>
-      {st.playing ? <Pause size={12} /> : <Play size={12} />}
-      {st.playing ? '暂停' : '播放'}
+    <Btn onClick={st.prev} disabled={st.step === 0}>上一步</Btn>
+    <Btn onClick={st.next} disabled={st.step >= st.total - 1}>下一步</Btn>
+    <Btn onClick={st.reset} className="reset" aria-label="重置" title="重置">
+      <RotateCcw size={14} />
     </Btn>
-    <Btn onClick={st.next} disabled={st.step >= st.total - 1} aria-label="下一步">
-      <SkipForward size={12} />
-    </Btn>
-    <Btn onClick={st.reset} aria-label="重置">
-      <RotateCcw size={12} />
-    </Btn>
-    <span className="ml-1 text-xs tabular-nums text-slate-500">
-      {st.step + 1}/{st.total}
-    </span>
+    <input
+      type="range"
+      min={0}
+      max={st.total - 1}
+      value={st.step}
+      aria-label="步骤"
+      onChange={(event) => {
+        if (st.playing) st.toggle();
+        st.setStep(Number(event.target.value));
+      }}
+    />
+    <small>{st.step + 1} / {st.total}</small>
   </div>
 );
 

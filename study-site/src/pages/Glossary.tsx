@@ -24,47 +24,43 @@ const Glossary: React.FC = () => {
   }, [q]);
 
   return (
-    <article className="max-w-5xl mx-auto px-4 py-8">
-      <header className="mb-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">英文术语表</h1>
-        <p className="text-slate-500">考试为全英文 · 每个术语给出缩写全称、逐词翻译和大白话解释 · 共 {Object.keys(glossary).length} 个</p>
-      </header>
+    <>
+      <h1>英文术语表</h1>
+      <small className="guide">考试为全英文 · 每个术语给出缩写全称、逐词翻译和大白话解释 · 共 {Object.keys(glossary).length} 个</small>
       <input
+        type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="搜索英文、缩写或中文，例如 CSMA、window、窗口"
-        className="mb-6 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+        aria-label="搜索英文、缩写或中文"
+        placeholder="搜索英文、缩写或中文"
+        className="search"
       />
-      <div className="grid gap-3">
+      <div className="glossary">
         {rows.map(([id, e]) => (
-          <section key={id} id={id} className="rounded-lg border border-slate-200 bg-white p-4 scroll-mt-28">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              {e.abbr && <span className="font-mono text-lg font-bold text-blue-700">{e.abbr}</span>}
-              <span className="font-semibold text-slate-900">{e.en}</span>
-              <span className="text-slate-500">{e.zh}</span>
+          <section key={id} id={id} className="word-card">
+            <div className="word-title">
+              {e.abbr && <b>{e.abbr}</b>}
+              <strong>{e.en}</strong>
+              <span>{e.zh}</span>
             </div>
-            <div className="mt-2">
-              <WordGloss entry={e} />
-            </div>
-            <p className="mt-2 text-sm text-slate-700">{e.plain}</p>
+            <WordGloss entry={e} />
+            <p>{e.plain}</p>
             {usage[id] && (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="usage">
                 出现在：
                 {usage[id].map((u, i) => (
                   <React.Fragment key={u.path}>
                     {i > 0 && '、'}
-                    <Link to={u.path} className="text-blue-600 hover:underline">
-                      {u.nav}
-                    </Link>
+                    <Link to={u.path}>{u.nav}</Link>
                   </React.Fragment>
                 ))}
               </p>
             )}
           </section>
         ))}
-        {rows.length === 0 && <p className="text-slate-500">没有匹配的术语。</p>}
+        {rows.length === 0 && <p role="status">没有匹配的术语。</p>}
       </div>
-    </article>
+    </>
   );
 };
 

@@ -20,18 +20,28 @@ const router = createBrowserRouter([
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <Navigate to="/overview" replace /> },
-      { path: 'overview', element: <Overview /> },
-      { path: 'chapter-1', element: <Chapter1 /> },
-      { path: 'chapter-2', element: <Chapter2 /> },
-      { path: 'chapter-3', element: <Chapter3 /> },
-      { path: 'chapter-4', element: <Chapter4 /> },
-      { path: 'chapter-5', element: <Chapter5 /> },
-      { path: 'chapter-6', element: <Chapter6 /> },
-      { path: 'chapter-7', element: <Chapter7 /> },
-      { path: 'lab', element: <Lab /> },
-      { path: 'glossary', element: <Glossary /> },
-      { path: '*', element: <Navigate to="/overview" replace /> },
+      {
+        errorElement: (
+          <aside role="alert">
+            <p>本页加载失败，请检查网络后重试。</p>
+            <button className="cta" onClick={() => window.location.reload()}>重新加载</button>
+          </aside>
+        ),
+        children: [
+          { index: true, element: <Navigate to="/chapter-1" replace /> },
+          { path: 'overview', element: <Overview /> },
+          { path: 'chapter-1', element: <Chapter1 /> },
+          { path: 'chapter-2', element: <Chapter2 /> },
+          { path: 'chapter-3', element: <Chapter3 /> },
+          { path: 'chapter-4', element: <Chapter4 /> },
+          { path: 'chapter-5', element: <Chapter5 /> },
+          { path: 'chapter-6', element: <Chapter6 /> },
+          { path: 'chapter-7', element: <Chapter7 /> },
+          { path: 'lab', element: <Lab /> },
+          { path: 'glossary', element: <Glossary /> },
+          { path: '*', element: <Navigate to="/chapter-1" replace /> },
+        ],
+      },
     ],
   },
 ], {

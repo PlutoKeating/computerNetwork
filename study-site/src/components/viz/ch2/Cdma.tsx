@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { C, Seg, VizCard } from '../kit';
+import { Table } from '../../../reader';
 
 /** Tanenbaum's 8-chip sequences (binary form) for stations A–D. */
 const STATIONS = [
@@ -36,7 +37,7 @@ const Cdma: React.FC = () => {
       hint="每个站的码片序列两两正交（内积为 0），所以和别的站的信号做内积全部抵消，只剩目标站自己的 +1 或 −1。"
     >
       <div className="space-y-3 text-sm">
-        <table className="w-full border-collapse font-mono text-xs">
+        <Table>
           <thead>
             <tr className="bg-slate-100">
               <th className="border border-slate-300 px-2 py-1 text-left">站</th>
@@ -73,7 +74,7 @@ const Cdma: React.FC = () => {
               <td className="border border-slate-300 px-2 py-1 font-bold whitespace-nowrap">({sum.map(sign).join(', ')})</td>
             </tr>
           </tbody>
-        </table>
+        </Table>
 
         <div className="flex flex-wrap items-center gap-2">
           <span>接收方想知道哪个站发了什么：</span>
